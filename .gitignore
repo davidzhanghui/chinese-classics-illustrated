@@ -16,3 +16,7 @@ node_modules/
 # Logs & temp
 *.log
 *.tmp
+
+# Deploy caches & local bindings
+.wrangler/
+.vercel/

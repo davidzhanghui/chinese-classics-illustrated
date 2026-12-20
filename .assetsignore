@@ -1,0 +1,10 @@
+.git
+.gitignore
+.wrangler
+.vercel
+.DS_Store
+.assetsignore
+wrangler.jsonc
+README.md
+LICENSE
+*.epub

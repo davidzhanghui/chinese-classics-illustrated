@@ -7,6 +7,17 @@
 
 ---
 
+## 在线预览 / Live Demo
+
+| 平台 | 丛书首页 | 《山海经异兽图鉴》直达 |
+| --- | --- | --- |
+| **GitHub Pages** | https://davidzhanghui.github.io/chinese-classics-illustrated/ | https://davidzhanghui.github.io/chinese-classics-illustrated/shanhaijing/ |
+| **Cloudflare Workers** | https://chinese-classics-illustrated.zkf15138.workers.dev | https://chinese-classics-illustrated.zkf15138.workers.dev/shanhaijing/ |
+
+- **EPUB 3 典藏直链下载**：[山海经异兽图鉴.epub（42.6 MB）](https://github.com/davidzhanghui/chinese-classics-illustrated/raw/main/shanhaijing/%E5%B1%B1%E6%B5%B7%E7%BB%8F%E5%BC%82%E5%85%BD%E5%9B%BE%E9%89%B4.epub)
+
+---
+
 ## 收录书目 / Collection
 
 | 编号 | 典籍 | 卷数 / 规模 | 交互网页 | EPUB 典藏 | 状态 |
@@ -41,6 +52,8 @@ chinese-classics-illustrated/
 ├── index.html                    # 丛书总导航页
 ├── README.md                     # 中英双语说明
 ├── LICENSE                       # MIT License
+├── wrangler.jsonc                # Cloudflare Workers Static Assets 配置
+├── .assetsignore                 # Cloudflare 静态资产排除清单（排除超 25 MiB 的 EPUB）
 └── shanhaijing/                  # 第一部：山海经异兽图鉴
     ├── index.html                # 交互网页图鉴
     ├── 山海经异兽图鉴.epub        # EPUB 3 电子书
