@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山海经异兽图鉴</title>
+<style>
+  :root {
+    --bg-page: #f4efe4;
+    --bg-bar: rgba(247, 243, 234, 0.94);
+    --bg-card: #fbf8f1;
+    --bg-quote: #f3ece0;
+    --border-soft: #e5dcc9;
+    --border-input: #d9ceb8;
+    --ink-primary: #251d15;
+    --ink-body: #44392e;
+    --ink-muted: #7c6f5d;
+    --cinnabar: #9b3322;
+    --jade: #2e5548;
+    --jade-hover: #224137;
+    --tag-ochre-bg: #efe4cc;
+    --tag-ochre-text: #6e5225;
+    --tag-jade-bg: #dceae4;
+    --tag-jade-text: #2a5547;
+    --shadow-card: 0 2px 10px rgba(62, 46, 26, 0.06);
+    --shadow-card-hover: 0 10px 26px rgba(62, 46, 26, 0.13);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(rgba(160, 134, 96, 0.06) 1px, transparent 0),
+      linear-gradient(180deg, #f6f1e6 0%, #f1eadb 100%);
+    background-size: 24px 24px, 100% 100%;
+    color: var(--ink-primary);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-bar);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 14px 20px 10px;
+  }
+
+  .header-inner { max-width: 1480px; margin: 0 auto; }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    min-width: 220px;
+    max-width: 440px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #8f826f;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 34px 0 38px;
+    border-radius: 999px;
+    border: 1px solid var(--border-input);
+    background: #fcfaf4;
+    color: var(--ink-primary);
+    font-size: 14px;
+    font-family: var(--sans);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .search-input::placeholder { color: #9c907e; }
+  .search-input:focus {
+    border-color: var(--cinnabar);
+    box-shadow: 0 0 0 3px rgba(155, 51, 34, 0.12);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: #e7decb;
+    color: #5c4e3d;
+    font-size: 13px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .search-clear.visible { display: flex; }
+  .search-clear:hover { background: #d9ceb8; }
+
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cat-pill {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border-input);
+    background: #fcfaf4;
+    color: #4b3f32;
+    font-size: 13.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .cat-pill:hover { border-color: #bca98c; background: #f5eedf; }
+  .cat-pill.active {
+    background: var(--cinnabar);
+    border-color: var(--cinnabar);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(155, 51, 34, 0.25);
+  }
+
+  .random-btn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--jade);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: var(--sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    margin-left: auto;
+    transition: background 0.16s, transform 0.12s;
+    box-shadow: 0 2px 8px rgba(46, 85, 72, 0.22);
+  }
+  .random-btn:hover { background: var(--jade-hover); transform: translateY(-1px); }
+
+  .sub-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(185, 168, 138, 0.45);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .status-text { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sub-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .scroll-select {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-input);
+    background: #fcfaf4;
+    color: var(--ink-body);
+    font-size: 12.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .mini-toggle {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-input);
+    background: #fcfaf4;
+    color: var(--ink-body);
+    font-size: 12.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .mini-toggle:hover { background: #f2ead9; }
+  .mini-toggle.active {
+    background: #f5e2dd;
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--cinnabar);
+    font-size: 12.5px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 2px 4px;
+    display: none;
+  }
+  .reset-link.visible { display: inline; }
+
+  .main-container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 20px 56px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 1260px) { .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 880px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .random-btn { margin-left: 0; }
+  }
+  @media (max-width: 560px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .top-header { padding: 12px 14px 10px; }
+    .main-container { padding: 14px 14px 48px; }
+  }
+
+  .beast-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .beast-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: #d2c2a5;
+  }
+
+  .card-art-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #ebe1cc;
+    overflow: hidden;
+    border-bottom: 1px solid #e7decb;
+  }
+
+  .card-art-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .beast-card:hover .card-art-wrap img {
+    transform: scale(1.03);
+  }
+
+  .fav-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(34, 26, 18, 0.42);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.16s, transform 0.15s;
+    z-index: 2;
+    line-height: 1;
+  }
+  .fav-btn:hover { background: rgba(34, 26, 18, 0.72); transform: scale(1.08); }
+  .fav-btn.saved {
+    background: rgba(155, 51, 34, 0.92);
+    color: #ffe39e;
+    border-color: #f3c978;
+  }
+
+  .card-body {
+    padding: 15px 17px 17px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .card-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+
+  .card-pinyin { font-size: 13px; color: #8c7e6a; font-family: Georgia, serif; }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .tag-source { background: var(--tag-ochre-bg); color: var(--tag-ochre-text); }
+  a.tag-source { text-underline-offset: 2px; }
+  .tag-cat { background: var(--tag-jade-bg); color: var(--tag-jade-text); }
+
+  .orig-box {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--cinnabar);
+    border-radius: 0 8px 8px 0;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+  }
+
+  .orig-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cinnabar);
+    letter-spacing: 0.28em;
+    margin-bottom: 4px;
+  }
+
+  .orig-text {
+    font-family: var(--serif);
+    font-size: 12.8px;
+    line-height: 1.68;
+    color: #3a2e22;
+    margin: 0;
+  }
+
+  .card-desc {
+    font-size: 13.3px;
+    line-height: 1.72;
+    color: var(--ink-body);
+    margin: 0 0 13px;
+    flex: 1;
+  }
+
+  .traits-list {
+    border-top: 1px solid #ece3d1;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .trait-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .trait-key { color: var(--cinnabar); font-weight: 700; min-width: 30px; flex-shrink: 0; }
+  .trait-val { color: #3d3226; }
+
+  .pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+  }
+
+  .page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-input);
+    background: var(--bg-card);
+    color: var(--ink-body);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .page-btn:hover:not(:disabled) { background: #efe6d4; border-color: #bfa988; }
+  .page-btn.active {
+    background: var(--cinnabar);
+    border-color: var(--cinnabar);
+    color: #fff;
+    font-weight: 600;
+  }
+  .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .page-info { font-size: 13px; color: var(--ink-muted); margin: 0 8px; }
+
+  .empty-state { text-align: center; padding: 64px 20px; color: var(--ink-muted); }
+  .empty-state h3 { font-family: var(--serif); font-size: 20px; color: var(--ink-primary); margin: 0 0 8px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 18, 12, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-dialog {
+    background: var(--bg-card);
+    border: 1px solid #d7c9ad;
+    border-radius: 16px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(20, 14, 8, 0.35);
+    position: relative;
+    animation: modalIn 0.2s ease-out;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-banner {
+    background: linear-gradient(90deg, #2e5548 0%, #3d6a5a 100%);
+    color: #f7f1e3;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-banner.visible { display: flex; }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-input);
+    background: rgba(251, 248, 241, 0.92);
+    color: var(--ink-primary);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .modal-close:hover { background: #efe4ce; }
+
+  .modal-content {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  @media (max-width: 740px) {
+    .modal-content { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+  }
+
+  .modal-art {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #dfd3bd;
+    background: #ebe1cc;
+  }
+  .modal-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .card-art-wrap img.redrawn-art, .modal-art img.redrawn-art {
+    object-fit: contain;
+    background: #f2e8d3;
+  }
+  #modalArtSource[hidden] { display: none; }
+
+  .modal-info { display: flex; flex-direction: column; }
+  .modal-title { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 0; color: var(--ink-primary); }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #ece3d1;
+  }
+
+  .action-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-input);
+    background: #fcfaf4;
+    color: var(--ink-body);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { background: #f1e8d6; }
+  .action-btn.primary { background: var(--jade); border-color: var(--jade); color: #fff; font-weight: 600; }
+  .action-btn.primary:hover { background: var(--jade-hover); }
+
+  .related-section {
+    padding: 14px 24px 22px;
+    border-top: 1px dashed #e3d8c2;
+    margin-top: 4px;
+  }
+  .related-title { font-size: 12.5px; color: var(--ink-muted); margin: 0 0 10px; font-weight: 600; }
+  .related-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .related-chip {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #dfd3bd;
+    background: #f6f0e4;
+    color: var(--ink-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .related-chip:hover { background: #ebdcb9; border-color: #bfa57b; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2b2219;
+    color: #faf4e8;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div class="controls-row">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜名字、特征或出处，如：九尾 / 火 / 昆仑…" autocomplete="off">
+        <button id="searchClear" class="search-clear" type="button" title="清除搜索">×</button>
+      </div>
+
+      <div id="catPills" class="cat-pills" role="tablist" aria-label="异兽分类">
+        <button class="cat-pill active" data-cat="全部" type="button">全部</button>
+        <button class="cat-pill" data-cat="四凶" type="button">四凶</button>
+        <button class="cat-pill" data-cat="神兽" type="button">神兽</button>
+        <button class="cat-pill" data-cat="瑞兽灵兽" type="button">瑞兽灵兽</button>
+        <button class="cat-pill" data-cat="凶兽" type="button">凶兽</button>
+        <button class="cat-pill" data-cat="异鸟" type="button">异鸟</button>
+        <button class="cat-pill" data-cat="水族" type="button">水族</button>
+        <button class="cat-pill" data-cat="陆兽" type="button">陆兽</button>
+      </div>
+
+      <button id="randomBtn" class="random-btn" type="button">🎲 随机遇一兽</button>
+    </div>
+
+    <div class="sub-bar">
+      <div class="status-text">
+        <span id="countStatus">当前显示 418 条词条</span>
+        <button id="resetBtn" class="reset-link" type="button">重置筛选</button>
+      </div>
+
+      <div class="sub-controls">
+        <select id="scrollSelect" class="scroll-select" aria-label="按卷帙筛选">
+          <option value="全部">全部卷帙</option>
+          <option value="南山经">南山经</option>
+          <option value="西山经">西山经</option>
+          <option value="北山经">北山经</option>
+          <option value="东山经">东山经</option>
+          <option value="中山经">中山经</option>
+          <option value="海外经">海外四经</option>
+          <option value="海内经">海内五经</option>
+          <option value="大荒经">大荒四经</option>
+          <option value="古籍补遗">古籍补遗</option>
+          <option value="图鉴创作">图鉴创作</option>
+        </select>
+        <button id="favFilterToggle" class="mini-toggle" type="button">★ 收藏 (<span id="favCount">0</span>)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <div id="cardsGrid" class="cards-grid"></div>
+  <div id="emptyState" class="empty-state" style="display:none;">
+    <h3>未觅得相应异兽</h3>
+    <p>可换个关键词（如「火」「人面」「昆仑」「九尾」）或重置分类筛选再行寻访。</p>
+  </div>
+  <nav id="paginationBar" class="pagination-bar" aria-label="分页导航"></nav>
+</main>
+
+<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div id="modalBanner" class="modal-banner">
+      <span>🎲 山海偶遇 · 今日缘兽</span>
+      <span id="modalBannerScroll" style="font-weight:400;opacity:0.9;"></span>
+    </div>
+    <button id="modalClose" class="modal-close" type="button" aria-label="关闭">×</button>
+    <div class="modal-content">
+      <div id="modalArt" class="modal-art"></div>
+      <div class="modal-info">
+        <div class="card-title-row">
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <span id="modalPinyin" class="card-pinyin" style="font-size:15px;"></span>
+        </div>
+        <div id="modalTags" class="card-tags"></div>
+        <div id="modalExcerpt"></div>
+        <p id="modalDesc" class="card-desc"></p>
+        <p id="modalArtSource" class="card-tags" hidden></p>
+        <div id="modalTraits" class="traits-list"></div>
+        <div class="modal-actions">
+          <button id="modalFavBtn" class="action-btn" type="button">☆ 收藏此兽</button>
+          <button id="modalCopyBtn" class="action-btn" type="button">📋 复制词条</button>
+          <button id="modalNextRandom" class="action-btn primary" type="button">🎲 再遇一兽</button>
+        </div>
+      </div>
+    </div>
+    <div class="related-section">
+      <p class="related-title">同卷或同类异兽引荐</p>
+      <div id="relatedChips" class="related-chips"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const BEASTS = [
+  {"name":"精卫","pinyin":"Jīngwèi","cat":"异鸟","scroll":"北山经","source":"北山经·发鸠之山","orig":"有鸟焉，其状如乌，文首、白喙、赤足，名曰精卫，其鸣自詨。是炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。","desc":"女娃是炎帝的小女儿。她游东海时溺水，化为一只乌鸦般的鸟，花纹在头，白嘴赤足。此后它常衔西山的树枝和石块，投入东海。","traits":[["形貌","乌鸦状，文首、白嘴、赤足"],["身世","炎帝女儿女娃溺亡所化"],["行动","衔西山木石填东海"]],"id":1,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/jingwei/"]},
+  {"name":"凤皇","pinyin":"Fènghuáng","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·丹穴之山","orig":"有鸟焉，其状如鸡，五采而文，名曰凤皇。首文曰德，翼文曰义，背文曰礼，膺文曰仁，腹文曰信。是鸟也，饮食自然，自歌自舞，见则天下安宁。","desc":"丹穴山的凤皇长得像鸡，五彩有纹。头、翼、背、胸、腹的纹样分别称为德、义、礼、仁、信。它自歌自舞，出现被视为天下安宁的征兆。","traits":[["形貌","状如鸡，五采而文"],["预兆","见则天下安宁"]],"id":2,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E9%B3%B3%E5%87%B0.svg"]},
+  {"name":"九婴","pinyin":"Jiǔyīng","cat":"凶兽","scroll":"古籍补遗","source":"淮南子·本经训","orig":"杀九婴于凶水之上。","desc":"尧命羿除害，羿在凶水杀死九婴。高诱注称九婴为危害人类的水火之怪。","traits":[],"id":3,"cite":"https://zh.wikisource.org/wiki/%E6%B7%AE%E5%8D%97%E5%AD%90/%E6%9C%AC%E7%B6%93%E8%A8%93","redraw":["依古籍原文重绘"]},
+  {"name":"天吴","pinyin":"Tiānwú","cat":"神兽","scroll":"海外经","source":"海外东经·朝阳之谷","orig":"","desc":"天吴住在朝阳谷，是水伯。它生有八个带人脸的头、八只脚和八条尾巴，青黄相间。","traits":[],"id":4,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93-%E5%A4%A9%E5%90%B3.svg"]},
+  {"name":"狍鸮","pinyin":"Páoxiāo","cat":"四凶","scroll":"北山经","source":"北山经·钩吾之山","orig":"有兽焉，其状如羊身人面，其目在腋下，虎齿人爪，其音如婴儿，名曰狍鸮，是食人。","desc":"钩吾山的狍鸮羊身人面，眼长在腋下，生虎齿、人爪，声音像婴儿，会吃人。郭璞以饕餮解释狍鸮。商周青铜器上的部分兽面纹也被后世称为饕餮纹。","traits":[],"id":5,"searchAlias":"饕餮","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《增补绘像山海经广注》","https://www.shanhaishuyi.com/yokai/taotie/"]},
+  {"name":"穷奇","pinyin":"Qióngqí","cat":"四凶","scroll":"西山经","source":"西山经·邽山","orig":"","desc":"《西山经》的穷奇形似牛，背生猬毛，声如犬，会吃人。《海内北经》又记一种虎状有翼的穷奇。《神异经》另有穷奇惩善助恶的故事。","traits":[],"id":6,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qiongqi/"]},
+  {"name":"帝江","pinyin":"Dìjiāng","cat":"四凶","scroll":"西山经","source":"西山经·天山","orig":"有神焉，其状如黄囊，赤如丹火，六足四翼，浑敦无面目，是识歌舞，实为帝江也。","desc":"天山之神名为帝江，形如黄色的口袋，赤如丹火，六足四翼，浑圆而没有面目，懂得歌舞。“浑敦”描述它的形貌。《神异经》的混沌和《庄子》的浑沌各有独立故事。","traits":[],"id":7,"searchAlias":"混沌","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/dijiang/"]},
+  {"name":"梼杌","pinyin":"Táowù","cat":"四凶","scroll":"古籍补遗","source":"神异经·西荒经","orig":"其状如虎而犬毛，长二尺，人面，虎足，猪口牙。","desc":"梼杌出没于西方荒野，形似虎而披犬毛，人面虎足，长着猪一样的嘴和牙，尾长一丈八尺。《左传·文公十八年》把梼杌列为四凶之一。","traits":[],"id":8,"cite":"https://zh.wikisource.org/wiki/%E7%A5%9E%E7%95%B0%E7%B6%93#西荒經十則","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/taowu/"]},
+  {"name":"九尾狐","pinyin":"Jiǔwěihú","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·青丘之山","orig":"有兽焉，其状如狐而九尾，其音如婴儿，能食人；食者不蠱。","desc":"青丘山有一种像狐狸却长着九条尾巴的兽，叫声如婴儿，会吃人。经文说食者不蛊。《吴越春秋》另有大禹在涂山遇九尾白狐的故事。","traits":[["形貌","九尾狐"],["地点","青丘山"]],"id":9,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/jiuweihu/"]},
+  {"name":"应龙","pinyin":"Yìnglóng","cat":"神兽","scroll":"大荒经","source":"大荒东经·凶犁土丘","orig":"","desc":"《大荒东经》说，应龙曾杀蚩尤和夸父，此后不能再回到上界，人间因此屡旱。遭逢旱灾时，古人仿造应龙的形状求雨。","traits":[],"id":10,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 应龙图","https://commons.wikimedia.org/wiki/File:Shan_Hai_Jing_Yinglong.jpg"]},
+  {"name":"烛阴","pinyin":"Zhúyīn","cat":"神兽","scroll":"海外经","source":"海外北经·钟山","orig":"","desc":"烛阴是钟山之神，人面蛇身，通体赤色，身长千里。它睁眼为昼，闭眼为夜，吹气为冬，呼气为夏。经文还说它不饮不食，若吐息便起风。《大荒北经》记有形象相近的烛龙。","traits":[["形貌","人面蛇身，通体赤色，身长千里"]],"id":11,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93-%E7%87%AD%E9%99%B0.svg"]},
+  {"name":"夫诸","pinyin":"Fūzhū","cat":"瑞兽灵兽","scroll":"中山经","source":"中山经·敖岸之山","orig":"有兽焉，其状如白鹿而四角，名曰夫诸，见则其邑大水。","desc":"敖岸山的夫诸形似白鹿，头生四角。它现身被视为城邑将有大水的征兆。","traits":[["预兆","见则其邑大水"]],"id":12,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/fuzhu/"]},
+  {"name":"毕方","pinyin":"Bìfāng","cat":"异鸟","scroll":"西山经","source":"西山经·章莪之山","orig":"有鸟焉，其状如鹤，一足，赤文青质而白喙，名曰毕方，其鸣自叫也，见则其邑有讹火。","desc":"章莪山的毕方形似鹤，只有一足，青身有红纹，白嘴，鸣声如在自呼。现身时，当地会有异常火患。","traits":[["预兆","见则其邑有讹火"]],"id":13,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/bifang/"]},
+  {"name":"文鳐鱼","pinyin":"Wényáoyú","cat":"水族","scroll":"西山经","source":"西山经·泰器之山","orig":"","desc":"文鳐鱼状如鲤，有鸟翼，青黑色花纹，白首赤嘴，夜间飞翔，常行西海、游于东海。经文说食之可治狂，出现预示五谷丰收。","traits":[],"id":14,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明 · 《三才图会》文鳐图","https://commons.wikimedia.org/wiki/File:Sancai-tuhui-094-bird%26beast6-03wenyao-mottledflyingfish_-_labeled.jpg"]},
+  {"name":"旋龟","pinyin":"Xuánguī","cat":"水族","scroll":"南山经","source":"南山经·杻阳之山","orig":"怪水出焉，而东流注于宪翼之水。其中多玄龟，其状如龟而鸟首虺尾，其名曰旋龟，其音如判木，佩之不聋，可以为底。","desc":"怪水中有玄龟，称作旋龟。它有鸟首、蝮蛇般的尾巴，叫声像木头劈裂。经文称佩之不聋，并记有“可以为底”的说法，后者有治足茧等解读。","traits":[],"id":15,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E6%97%8B%E9%BE%9C.svg"]},
+  {"name":"陆吾","pinyin":"Lùwú","cat":"神兽","scroll":"西山经","source":"西山经·昆仑之丘","orig":"西南四百里，曰昆仑之丘，是实惟帝之下都，神陆吾司之。其神状虎身而九尾，人面而虎爪；是神也，司天之九部及帝之囿时。","desc":"陆吾守昆仑之丘，形如虎身九尾，人面虎爪。他掌管天之九部及天帝苑囿的时令。","traits":[["形貌","虎身九尾，人面虎爪"],["职司","司天之九部及帝之囿时"]],"id":16,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/luwu/"]},
+  {"name":"白虎","pinyin":"Báihǔ","cat":"神兽","scroll":"西山经","source":"西山经·盂山","orig":"其兽多白狼白虎。","desc":"《西山经》记盂山和鸟鼠同穴之山有白虎。《礼记·曲礼上》以白虎居右，《淮南子·天文训》把白虎与西方、金相配。","traits":[],"id":17,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"狌狌","pinyin":"Xīngxīng","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·招摇之山","orig":"有兽焉，其状如禺而白耳，伏行人走，其名曰狌狌，食之善走。","desc":"狌狌形似禺，长着白耳，伏地而行，也会像人一样跑。经文说吃了它的肉可以善走。郭璞把禺解释为近似猕猴的长尾兽。","traits":[["效用","食之善走"]],"id":18,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E7%8B%8C%E7%8B%8C.svg"]},
+  {"name":"狸力","pinyin":"Lílì","cat":"凶兽","scroll":"南山经","source":"南山经·柜山","orig":"有兽焉，其状如豚，有距，其音如狗吠，其名曰狸力，见则其县多土功。","desc":"狸力形似小猪，有像鸟距一样的突起，叫声如犬吠。经文以它的出现预示当地将有许多土木工程。","traits":[["鸣声","其音如狗吠"],["预兆","见则其县多土功"]],"id":19,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/lili/"]},
+  {"name":"尚付","pinyin":"Chǎngfú","cat":"异鸟","scroll":"南山经","source":"南山经·基山","orig":"","desc":"尚付形似鸡，有三头、六眼、六足、三翼。经文说食用它可以让人不困倦。","traits":[],"id":20,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-changfu.svg"]},
+  {"name":"育沛","pinyin":"Yùpèi","cat":"水族","scroll":"南山经","source":"南山经·招摇之山","orig":"","desc":"招摇山的丽麖水里有育沛。经文只记佩之可免瘕疾，郭璞也没有确指它是什么。","traits":[],"id":21,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"白猿","pinyin":"Báiyuán","cat":"陆兽","scroll":"南山经","source":"南山经·堂庭之山","orig":"又东三百里，曰堂庭之山，多棪木，多白猿，多水玉，多黄金。","desc":"堂庭山多白猿，也多棪木、水玉与黄金。经文在这里仅列举山中物产。","traits":[["栖地","堂庭之山"]],"id":22,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"鸟身龙首神","pinyin":"Niǎoshēn Lóngshǒu Shén","cat":"神兽","scroll":"南山经","source":"南山经·南次一经","orig":"其神状皆鸟身而龙首。","desc":"从招摇山到箕尾山共十座山，山神皆为鸟身龙首。经文还记载了以牲毛、璋玉等祀山的礼法。","traits":[],"id":23,"searchAlias":"龙身鸟首神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"鹿蜀","pinyin":"Lùshǔ","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·杻阳之山","orig":"有兽焉，其状如马而白首，其文如虎而赤尾，其音如谣，其名曰鹿蜀，佩之宜子孙。","desc":"鹿蜀外形像马，白头、红尾，身披虎纹，鸣声像歌谣。经文说佩之利于子孙，郭璞《图赞》把所佩戴的东西说成它的皮毛。","traits":[["效用","佩之宜子孙"]],"id":24,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E9%B9%BF%E8%9C%80.svg"]},
+  {"name":"长右","pinyin":"Chángyòu","cat":"凶兽","scroll":"南山经","source":"南山经·长右之山","orig":"有兽焉，其状如禺而四耳，其名长右，其音如吟，见则郡县大水。","desc":"长右形似禺，有四只耳朵，叫声像呻吟。经文以它的出现预示郡县将有大水。","traits":[["预兆","见则郡县大水"]],"id":25,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E9%95%B7%E5%8F%B3.svg"]},
+  {"name":"灌灌","pinyin":"Guànguàn","cat":"异鸟","scroll":"南山经","source":"南山经·青丘之山","orig":"有鸟焉，其状如鸠，其音若呵，名曰灌灌，佩之不惑。","desc":"灌灌形似鸠，叫声仿佛呵斥。经文说，佩戴它可以使人不惑。","traits":[["效用","佩之不惑"]],"id":26,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/guanguan/"]},
+  {"name":"鯥","pinyin":"Lù","cat":"水族","scroll":"南山经","source":"南山经·柢山","orig":"有鱼焉，其状如牛，陵居，蛇尾有翼，其羽在魼下，其音如留牛，其名曰鯥，冬死而夏生，食之无肿疾。","desc":"鯥是柢山的一种鱼，形如牛，生蛇尾与胁翼，居于山陵，冬死夏生。经文说食之可以免肿疾。","traits":[["效用","食之无肿疾"]],"id":27,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E9%AF%A5%E9%B1%BC.svg"]},
+  {"name":"禺","pinyin":"Yú","cat":"陆兽","scroll":"南山经","source":"南山经·南次一经","orig":"","desc":"禺在经文中常被用来比拟狌狌、长右、举父等兽。郭璞注称它近似猕猴而更大，红眼长尾。","traits":[],"id":28,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"龙身人面神","pinyin":"Lóngshēn Rénmiàn","cat":"神兽","scroll":"南山经","source":"南山经·南次三经","orig":"其神皆龙身而人面。","desc":"从天虞山到南禺山共十四座山，山神皆呈龙身人面的形貌，见于南次三经的篇末总述。","traits":[],"id":29,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"类","pinyin":"Lèi","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·亶爰之山","orig":"有兽焉，其状如狸而有髦，其名曰类，自为牝牡，食者不妒。","desc":"亶爰山的类像狸，长有鬣毛。它兼具雌雄，古人相信食之可以使人不妒。","traits":[["效用","食者不妒"]],"id":30,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E9%A1%9E.svg"]},
+  {"name":"猾褢","pinyin":"Huáhuái","cat":"凶兽","scroll":"南山经","source":"南山经·尧光之山","orig":"","desc":"猾褢形似人，长野猪般的硬鬃。它住在洞穴中，冬天蛰伏，叫声像砍木头。经文以它的出现预示当地将有大规模徭役。","traits":[],"id":31,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"鴸","pinyin":"Zhū","cat":"异鸟","scroll":"南山经","source":"南山经·柜山","orig":"","desc":"鴸像鸱，却长着人的手。它会发出呼唤自身名字的叫声。经文认为它出现时，当地将有许多被放逐的人。","traits":[],"id":32,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"赤鱬","pinyin":"Chìrú","cat":"水族","scroll":"南山经","source":"南山经·青丘之山","orig":"英水出焉，南流注于即翼之泽。其中多赤鱬，其状如鱼而人面，其音如鸳鸯，食之不疥。","desc":"英水有赤鱬，鱼身人面，音如鸳鸯。经文说，食用它可以免患疥疾。","traits":[["鸣声","其音如鸳鸯"],["效用","食之不疥"]],"id":33,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"犀","pinyin":"Xī","cat":"陆兽","scroll":"南山经","source":"南山经·祷过之山","orig":"","desc":"祷过山的物产记载中有犀、兕与象。犀的具体外形在该段没有展开。","traits":[],"id":34,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"苍龙","pinyin":"Cānglóng","cat":"神兽","scroll":"古籍补遗","source":"礼记·曲礼上","orig":"","desc":"《礼记·曲礼上》记行军以青龙居左。《淮南子·天文训》把苍龙与东方、木及春相配。","traits":[],"id":35,"cite":"https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E6%9B%B2%E7%A6%AE%E4%B8%8A","redraw":["依古籍原文重绘"]},
+  {"name":"猼訑","pinyin":"Bóyí","cat":"瑞兽灵兽","scroll":"南山经","source":"南山经·基山","orig":"有兽焉，其状如羊，九尾四耳，其目在背，其名曰猼訑，佩之不畏。","desc":"猼訑形似羊，有九尾四耳，眼长在背上。经文说佩之便不害怕。","traits":[["效用","佩之不畏"]],"id":36,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/boyi/"]},
+  {"name":"彘","pinyin":"Zhì","cat":"凶兽","scroll":"南山经","source":"南山经·浮玉之山","orig":"有兽焉，其状如虎而牛尾，其音如吠犬，其名曰彘，是食人。","desc":"浮玉山有一种叫彘的兽，形似虎，长着牛尾，叫声如狗吠，会吃人。","traits":[["形貌","状如虎而牛尾"],["鸣声","其音如吠犬"]],"id":37,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"瞿如","pinyin":"Qúrú","cat":"异鸟","scroll":"南山经","source":"南山经·祷过之山","orig":"有鸟焉，其状如䴔而白首，三足，人面，其名曰瞿如，其鸣自号也。","desc":"瞿如形似鵁，头为白色，有三足与人面，叫声像在呼唤自己的名字。","traits":[["鸣声","其鸣自号"],["栖地","祷过之山"]],"id":38,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/quru/"]},
+  {"name":"鮆鱼","pinyin":"Cǐyú","cat":"水族","scroll":"南山经","source":"南山经·浮玉之山","orig":"苕水出于其阴，北流注于具区，其中多鮆鱼。","desc":"苕水发源于浮玉山，向北流入具区。经文说其中多鮆鱼，没有描写鱼的体色或滋味。","traits":[],"id":39,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"兕","pinyin":"Sì","cat":"陆兽","scroll":"南山经","source":"南山经·祷过之山","orig":"","desc":"祷过山记有兕。《海内南经》另记湘水以南的兕，形如牛，苍黑色，只有一角。","traits":[],"id":40,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/si/"]},
+  {"name":"朱雀","pinyin":"Zhūquè","cat":"神兽","scroll":"古籍补遗","source":"礼记·曲礼上","orig":"","desc":"《礼记·曲礼上》记军阵前方设朱鸟，《淮南子·天文训》把朱鸟与南方、火和夏相配。南方之神后来也常称朱雀。","traits":[],"id":41,"cite":"https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E6%9B%B2%E7%A6%AE%E4%B8%8A","redraw":["依古籍原文重绘"]},
+  {"name":"天狗","pinyin":"Tiāngǒu","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·阴山","orig":"有兽焉，其状如狸而白首，名曰天狗，其音如榴榴，可以御凶。","desc":"阴山的天狗形似狸，白首，鸣声记作“榴榴”，经文称它可以御凶。","traits":[["形貌","状如狸而白首"],["鸣声","其音如「榴榴」"]],"id":42,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《新刻山海经图》","https://chinamythica.com/zh/tiangou/"]},
+  {"name":"蛊雕","pinyin":"Gǔdiāo","cat":"凶兽","scroll":"南山经","source":"南山经·鹿吴之山","orig":"泽更之水出焉，而南流注于滂水。水有兽焉，名曰蛊雕，其状如雕而有角，其音如婴儿之音，是食人。","desc":"鹿吴山的泽更水里有蛊雕，形似雕而生角，叫声像婴儿哭，会吃人。","traits":[],"id":43,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"肥遗鸟","pinyin":"Féiyíniǎo","cat":"异鸟","scroll":"西山经","source":"西山经·英山","orig":"有鸟焉，其状如鹑，黄身而赤喙，其名曰肥遗，食之已疠，可以杀虫。","desc":"英山的肥遗形似鹌鹑，黄身赤嘴。经文说食用它可以治疠、杀虫。西山经另有同名异蛇。","traits":[["效用","食之已疠，可以杀虫"]],"id":44,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/feiyiniao/"]},
+  {"name":"虎蛟","pinyin":"Hǔjiāo","cat":"水族","scroll":"南山经","source":"南山经·祷过之山","orig":"泿水出焉，而南流注于海。其中有虎蛟，其状鱼身而蛇尾，其音如鸳鸯，食者不肿，可以已痔。","desc":"泿水有虎蛟，鱼身蛇尾，音如鸳鸯。经文说食之不肿，还可以治痔。","traits":[["鸣声","其音如鸳鸯"],["效用","食者不肿，可以已痔"]],"id":45,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"羬羊","pinyin":"Qiányáng","cat":"陆兽","scroll":"西山经","source":"西山经·钱来之山","orig":"有兽焉，其状如羊而马尾，名曰羬羊，其脂可以已腊。","desc":"钱来山的羬羊形似羊，拖着马尾。经文称它的油脂可治皮肤皲裂。","traits":[["形貌","状如羊而马尾"],["栖地","钱来之山"]],"id":46,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qianyang/"]},
+  {"name":"玄武","pinyin":"Xuánwǔ","cat":"神兽","scroll":"古籍补遗","source":"礼记·曲礼上","orig":"","desc":"《礼记·曲礼上》把玄武置于军阵后方，《淮南子·天文训》把玄武与北方、水和冬相配。龟蛇相缠是后世常见的玄武形象。","traits":[],"id":47,"cite":"https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E6%9B%B2%E7%A6%AE%E4%B8%8A","redraw":["依古籍原文重绘"]},
+  {"name":"白鹿","pinyin":"Báilù","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·上申之山","orig":"","desc":"《西山经》记上申山多白鹿，同处还列有一种叫当扈的鸟。","traits":[],"id":48,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/山海經/西山經"]},
+  {"name":"肥遗蛇","pinyin":"Féiyí","cat":"凶兽","scroll":"西山经","source":"西山经·太华之山","orig":"","desc":"太华山的肥遗是一条有六足、四翼的蛇。经文以它的出现预示天下大旱。","traits":[],"id":49,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 台北国家图书馆藏清彩绘《山海经图》","https://shuge.7rs.net/PDF/%E7%BB%98%E7%94%BB%E8%AE%BE%E8%AE%A1%E7%B1%BB/%E5%B1%B1%E6%B5%B7%E7%BB%8F%E5%9B%BE.%E6%B8%85%E5%BD%A9%E7%BB%98%E6%9C%AC.%E5%8F%B0%E5%8C%97%E5%9B%BD%E5%AE%B6%E5%9B%BE%E4%B9%A6%E9%A6%86%E8%97%8F.pdf#page=63"]},
+  {"name":"鹦䳇","pinyin":"Yīngwǔ","cat":"异鸟","scroll":"西山经","source":"西山经·黄山","orig":"有鸟焉，其状如鸮，青羽赤喙，人舌能言，名曰鹦䳇。","desc":"黄山有一种鸟叫鹦䳇，形似鸮，青羽赤嘴，舌头像人的舌头，能学人说话。","traits":[["形貌","状如鸮，青羽赤喙，人舌"],["栖地","西山经·黄山"]],"id":50,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"䰷鱼","pinyin":"Bàngyú","cat":"水族","scroll":"西山经","source":"西山经·英山","orig":"其中多䰷鱼，其状如鳖，其音如羊。","desc":"英山禺水中的䰷鱼形似鳖，叫声像羊。这里采用正文中的“䰷”，与别处作为比拟对象的鳣鱼分开。","traits":[["鸣声","其音如羊"],["栖地","英山禺水"]],"id":51,"searchAlias":"鳣鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"毫彘","pinyin":"Háozhì","cat":"陆兽","scroll":"西山经","source":"西山经·竹山","orig":"","desc":"竹山的毫彘形似小猪，长着白色硬毛。毛大如发簪，末端黑色。“豪彘”是常见的异写。","traits":[],"id":52,"searchAlias":"豪彘","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/haozhi/"]},
+  {"name":"英招","pinyin":"Yīngzhāo","cat":"神兽","scroll":"西山经","source":"西山经·槐江之山","orig":"实惟帝之平圃，神英招司之。","desc":"英招是槐江山上帝之平圃的神，马身人面，生虎纹和鸟翼，巡行四海，鸣声经文记作“如榴”。","traits":[],"id":53,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yingzhao/"]},
+  {"name":"狡","pinyin":"Jiǎo","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·玉山","orig":"","desc":"玉山的狡形似狗，身有豹纹，长牛角，声音如狗吠。它出现是当地丰收之兆。","traits":[],"id":54,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jiao/"]},
+  {"name":"獙獙","pinyin":"Bìbì","cat":"凶兽","scroll":"东山经","source":"东山经·姑逢之山","orig":"有兽焉，其状如狐而有翼，其音如鸿雁，其名曰獙獙，见则天下大旱。","desc":"姑逢山有异兽名獙獙，形似狐，有翼，声音像鸿雁。经文以它出现预示天下大旱。","traits":[["鸣声","其音如鸿雁"],["预兆","见则天下大旱"]],"id":55,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/bibi/"]},
+  {"name":"蛮蛮","pinyin":"Mánmán","cat":"异鸟","scroll":"西山经","source":"西山经·崇吾之山","orig":"有鸟焉，其状如凫，而一翼一目，相得乃飞，名曰蛮蛮，见则天下大水。","desc":"蛮蛮形似野鸭，各有一翼一目，两只相合才能飞。经文以其出现为大水之兆。这种形象后来常用来说明什么是比翼。","traits":[["预兆","见则天下大水"]],"id":56,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/manman/"]},
+  {"name":"冉遗鱼","pinyin":"Rǎnyíyú","cat":"水族","scroll":"西山经","source":"西山经·英鞮之山","orig":"","desc":"涴水的冉遗鱼长鱼身、蛇首、六足，目似马耳。经文说食之不眯，可以御凶。","traits":[],"id":57,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"举父","pinyin":"Jǔfù","cat":"陆兽","scroll":"西山经","source":"西山经·崇吾之山","orig":"","desc":"举父形似禺，两臂有花纹，擅长投掷。经文还有“豹虎”二字，具体指什么，历来有不同解释。","traits":[["栖地","崇吾之山"]],"id":58,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jufu/"]},
+  {"name":"鼓","pinyin":"Gǔ","cat":"神兽","scroll":"西山经","source":"西山经·钟山","orig":"","desc":"鼓是钟山所记的神子，人面龙身。他与钦䲹杀死葆江，后被天帝处决于钟山东侧的山崖，化为鵕鸟。","traits":[],"id":59,"searchAlias":"瑶碧之神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"三青鸟","pinyin":"Sānqīngniǎo","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·三危之山","orig":"","desc":"《西山经》说三青鸟居于三危山。《大荒西经》记三青鸟赤首黑目，其中一只名青鸟。《海内北经》又记三青鸟为西王母取食。","traits":[],"id":60,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"嚣鸟","pinyin":"Xiāoniǎo","cat":"凶兽","scroll":"北山经","source":"北山经·梁渠之山","orig":"其状如夸父，四翼、一目、犬尾，名曰嚻。","desc":"梁渠山有一种称为嚣的鸟，形似夸父，四翼、独目、犬尾，鸣声如鹊。《西山经》羭次山另有一只叫嚣的长臂兽。","traits":[],"id":61,"searchAlias":"嚣","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"数斯","pinyin":"Shùsī","cat":"异鸟","scroll":"西山经","source":"西山经·皋涂之山","orig":"有鸟焉，其状如鸱而人足，名曰数斯，食之已瘿。","desc":"数斯形似鸱而长着人的脚。经文说食之可治瘿病。山名在传本中有皋涂、涂途等写法。","traits":[["栖地","皋涂之山"]],"id":62,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/shusi/"]},
+  {"name":"赤鳖","pinyin":"Chìbiē","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只栖在山泉中的朱红色鳖，背甲泛着丹砂般的光泽。","traits":[],"id":63,"redraw":["依图鉴设定绘制"]},
+  {"name":"玃如","pinyin":"Jué rú","cat":"陆兽","scroll":"西山经","source":"西山经·皋涂之山","orig":"","desc":"玃如形似鹿，白尾，长着马脚、人手和四只角。兽名及皋涂山的山名均有异体写法，与本图鉴的另一幅玃如图同据此段。","traits":[["栖地","皋涂之山"]],"id":64,"searchAlias":"因","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"西王母","pinyin":"Xīwángmǔ","cat":"神兽","scroll":"西山经","source":"西山经·玉山","orig":"又西三百五十里，曰玉山，是西王母所居也。西王母其状如人，豹尾虎齿而善啸，蓬发戴胜，是司天之厉及五残。","desc":"西王母居于玉山，形似人，长豹尾、虎齿，蓬发戴胜，善于长啸。经文说她执掌天之厉与五残，古注多从灾厉与刑杀解释。","traits":[["职司","司天之厉及五残"]],"id":65,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xiwangmu/"]},
+  {"name":"讙","pinyin":"Huān","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·翼望之山","orig":"有兽焉，其状如狸，一目而三尾，名曰讙，其音如夺百声，是可以御凶，服之已瘅。","desc":"讙像狸，独眼三尾，声音仿佛能盖过众声。经文赋予它抵御凶邪的能力，并说服之已瘅。","traits":[["效用","御凶，服之已瘅"]],"id":66,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》讙图","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic255_-_%E8%AE%99%E5%9C%96.svg"]},
+  {"name":"狰","pinyin":"Zhēng","cat":"凶兽","scroll":"西山经","source":"西山经·章莪之山","orig":"有兽焉，其状如赤豹，五尾一角，其音如击石，其名如狰。","desc":"章莪山的狰形似赤豹，长五条尾巴和一只角，叫声如石块相击。","traits":[["形貌","状如赤豹，五尾一角"],["鸣声","其音如击石"],["栖地","章莪之山"]],"id":67,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zheng/"]},
+  {"name":"当扈","pinyin":"Dānghù","cat":"异鸟","scroll":"西山经","source":"西山经·上申之山","orig":"","desc":"当扈形似雉，以髯飞行。经文说食用它可以免受“眴目”之患。","traits":[],"id":68,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/danghu/"]},
+  {"name":"蠃鱼","pinyin":"Luǒyú","cat":"水族","scroll":"西山经","source":"西山经·邽山","orig":"蠃鱼，鱼身而鸟翼，音如鸳鸯，见则其邑大水。","desc":"蠃鱼生活在邽山的濛水中，鱼身生鸟翼，叫声如鸳鸯。它出现被视为城邑将有大水的征兆。","traits":[["鸣声","音如鸳鸯"],["预兆","见则其邑大水"]],"id":69,"searchAlias":"赢鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/luoyu/"]},
+  {"name":"䍺","pinyin":"Huán","cat":"陆兽","scroll":"南山经","source":"南山经·洵山","orig":"其状如羊而无口，不可杀也，其名曰䍺。","desc":"䍺住在洵山，形似羊却没有嘴。经文还说它不可杀。","traits":[],"id":70,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E4%8D%BA.svg"]},
+  {"name":"耆童","pinyin":"Qítóng","cat":"神兽","scroll":"西山经","source":"西山经·騩山","orig":"","desc":"耆童居于騩山，声音常如钟磬。先秦文献中另有名叫老童的神话人物，相关谱系宜结合各篇阅读。","traits":[],"id":71,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"驳","pinyin":"Bó","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·中曲之山","orig":"","desc":"駮形似马，白身黑尾，生独角、虎牙和虎爪，鸣声如鼓。它吃虎豹，古人相信它可以御兵。","traits":[],"id":72,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/bo/"]},
+  {"name":"土蝼","pinyin":"Tǔlóu","cat":"凶兽","scroll":"西山经","source":"西山经·昆仑之丘","orig":"有兽焉，其状如羊而四角，名曰土蝼，是食人。","desc":"昆仑山有一种兽叫土蝼，形似四角羊，会吃人。","traits":[["栖地","昆仑之丘"]],"id":73,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/tulou/"]},
+  {"name":"鸓","pinyin":"Lěi","cat":"异鸟","scroll":"西山经","source":"西山经·翠山","orig":"","desc":"翠山多鸓。它形似喜鹊，羽色红黑相间，长两颗头和四只脚。经文说它可以御火。","traits":[["效用","可以御火"]],"id":74,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"石鱼","pinyin":"Shíyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条体色近似山石的小鱼，常藏在溪底石缝里。","traits":[],"id":75,"redraw":["依图鉴设定绘制"]},
+  {"name":"獜","pinyin":"Lín","cat":"陆兽","scroll":"中山经","source":"中山经·依轱之山","orig":"","desc":"依轱山有一种兽名为獜，像狗，长着虎爪，爪上有甲。经文另记食之不风，《说文解字》则以“健”释獜。","traits":[],"id":76,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"西次二经山神","pinyin":"Xī Cì Èr Jīng Shānshén","cat":"神兽","scroll":"西山经","source":"西山经·西次二经","orig":"其七神皆人面而牛身，四足而一臂，操杖以行。","desc":"西次二经共十七座山。经文写其中十神人面马身。另七神人面牛身，有四足一臂，持杖而行，称为飞兽之神。","traits":[["别名","飞兽之神"]],"id":77,"searchAlias":"神槐","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"天马","pinyin":"Tiānmǎ","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·马成之山","orig":"","desc":"马成山的天马形似白狗，头黑，见人便飞，鸣声像在称呼自己。","traits":[["栖地","马成之山"]],"id":78,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/tianma/"]},
+  {"name":"钦原","pinyin":"Qīnyuán","cat":"凶兽","scroll":"西山经","source":"西山经·昆仑之丘","orig":"有鸟焉，其状如蜂，大如鸳鸯，名曰钦原，蠚鸟兽则死，蠚木则枯。","desc":"钦原是昆仑山上一种像蜂的鸟，体型大如鸳鸯。鸟兽被它蜇中就会死，树木被它蜇中就会枯萎。","traits":[["栖地","昆仑之丘"]],"id":79,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qinyuan/"]},
+  {"name":"鹑鸟","pinyin":"Chúnniǎo","cat":"异鸟","scroll":"西山经","source":"西山经·昆仑之丘","orig":"有鸟焉，其名曰鹑鸟，是司帝之百服。","desc":"昆仑丘有鹑鸟，职司天帝的百服。经文未详写它的外形。","traits":[["栖地","昆仑之丘"]],"id":80,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"朱鳖","pinyin":"Zhūbiē","cat":"水族","scroll":"古籍补遗","source":"吕氏春秋·本味","orig":"","desc":"《吕氏春秋·本味》在鱼鲜中举到朱鳖，称它有六足和珠。这条记载出自其他古籍。","traits":[],"id":81,"cite":"https://ctext.org/wiki.pl?chapter=422841&if=en","redraw":["依古籍原文重绘"]},
+  {"name":"葱聋","pinyin":"Cōnglóng","cat":"陆兽","scroll":"西山经","source":"西山经·符禺之山","orig":"","desc":"符禺山多葱聋，外形似羊，长红色鬃毛。","traits":[["栖地","符禺之山"]],"id":82,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/conglong/"]},
+  {"name":"西次一经山祭","pinyin":"Xī Cì Yī Jīng Shānjì","cat":"神兽","scroll":"西山经","source":"西山经·西次一经","orig":"","desc":"西次一经从钱来山至騩山，共十九山。篇末分记华山、羭山和其余十七山的祭法。华山用太牢，其他山的仪节各有规定。","traits":[],"id":83,"searchAlias":"白虎神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"鹓鶵","pinyin":"Yuānchú","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"庄子·秋水","orig":"非梧桐不止，非练实不食，非醴泉不饮。","desc":"鹓鶵从南海飞往北海，只栖梧桐，只食竹实，只饮醴泉。《庄子·秋水》借它写惠子与庄子之间的故事。","traits":[],"id":84,"cite":"https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90/%E7%A7%8B%E6%B0%B4","redraw":["据《庄子》场景创作","https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90/%E7%A7%8B%E6%B0%B4"]},
+  {"name":"獓因","pinyin":"Áoyīn","cat":"凶兽","scroll":"西山经","source":"西山经·三危之山","orig":"","desc":"三危山的獓因形似牛，白身四角，长毛如披蓑衣，会吃人。兽名有不同字形。","traits":[["栖地","三危之山"]],"id":85,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"鵕鸟","pinyin":"Jùnniǎo","cat":"异鸟","scroll":"西山经","source":"西山经·钟山","orig":"","desc":"鼓死后化为鵕鸟，形似鸱，赤足直嘴，头白而有黄纹，声如鹄。它出现预示当地大旱。","traits":[],"id":86,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/junniao/"]},
+  {"name":"人鱼","pinyin":"Rényú","cat":"水族","scroll":"北山经","source":"北山经·龙侯之山","orig":"决决之水出焉，而东流注于河。其中多人鱼，其状如䱱鱼，四足，其音如婴儿，食之无痴疾。","desc":"龙侯山的决决水中有人鱼，形似䱱鱼，生四足，叫声像婴儿。经文说食之无痴疾。有人把这类形貌与大鲵相联系。","traits":[["效用","食之无痴疾"]],"id":87,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"玃如","pinyin":"Juérú","cat":"陆兽","scroll":"西山经","source":"西山经·皋涂之山","orig":"","desc":"玃如形如鹿，白尾，生马脚、人手和四角。皋涂山在另一些版本中作涂途山。","traits":[],"id":88,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"禺彊","pinyin":"Yúqiáng","cat":"神兽","scroll":"海外经","source":"海外北经·北海","orig":"","desc":"《海外北经》记禺彊人面鸟身，双耳挂青蛇，脚踏青蛇。《大荒东经》另有黄帝之孙禺京居北海的记载，常与禺彊互参。","traits":[],"id":89,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yuqiang/"]},
+  {"name":"白狐","pinyin":"Báihú","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只出没于山林的白狐，毛色如雪。","traits":[],"id":90,"redraw":["依图鉴设定绘制"]},
+  {"name":"蠪侄","pinyin":"Lóngzhí","cat":"凶兽","scroll":"东山经","source":"东山经·凫丽之山","orig":"有兽焉，其状如狐，而九尾、九首、虎爪，名曰蠪侄，其音如婴儿，是食人。","desc":"凫丽山的蠪侄像狐，却有九首九尾和虎爪，声音像婴儿，会吃人。","traits":[["鸣声","其音如婴儿"]],"id":91,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/longzhi/"]},
+  {"name":"大鹗","pinyin":"Dà'è","cat":"异鸟","scroll":"西山经","source":"西山经·钟山","orig":"钦䲹化为大鹗，其状如雕而黑文白首，赤喙而虎爪，其音如晨鹄，见则有大兵。","desc":"钦䲹死后化成大鹗。它形似雕，有黑纹、白首、赤嘴、虎爪，鸣如晨鹄，出现预示将有大战。","traits":[["预兆","见则有大兵"]],"id":92,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"天池神鱼","pinyin":"Tiānchí Yú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条在西海水面跃起的金鳞大鱼，水花在光下映成金色。","traits":[],"id":93,"redraw":["依图鉴设定绘制"]},
+  {"name":"狪狪","pinyin":"Tóngtóng","cat":"陆兽","scroll":"东山经","source":"东山经·泰山","orig":"","desc":"泰山的狪狪形似小猪，有珠，鸣声好像在叫自己的名字。经文没有细写珠的位置。","traits":[],"id":94,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/tongtong/"]},
+  {"name":"长乘","pinyin":"Chángchéng","cat":"神兽","scroll":"西山经","source":"西山经·蠃母之山","orig":"","desc":"长乘是蠃母山之神，形似人，拖着豹类动物一样的尾巴。经文称他为“天之九德”，长留山另由白帝少昊居住。","traits":[],"id":95,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic113_-_%E7%95%A2%E6%96%B9%E5%9C%96.png"]},
+  {"name":"鸟鼠同穴","pinyin":"Niǎoshǔ","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·鸟鼠同穴之山","orig":"","desc":"鸟鼠同穴是西山经的一座山。《尔雅·释鸟》和郭璞注记有鵌与鼵同穴的说法。","traits":[],"id":96,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文与《尔雅》场景绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"诸犍","pinyin":"Zhūjiān","cat":"凶兽","scroll":"北山经","source":"北山经·单张之山","orig":"有兽焉，其状如豹而长尾，人首而牛耳，一目，名曰诸犍，善吒，行则衔其尾，居则蟠其尾。","desc":"诸犍形似豹，长尾，有人首、牛耳和一只眼，擅长高声吼叫，行走时衔尾，伏下时盘尾。","traits":[["奇习","行则衔其尾，居则蟠其尾"]],"id":97,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zhujian/"]},
+  {"name":"胜遇","pinyin":"Shèngyù","cat":"异鸟","scroll":"西山经","source":"西山经·玉山","orig":"有鸟焉，其状如翟而赤，名曰胜遇，是食鱼，其音如录，见则其国大水。","desc":"玉山的胜遇形似红色的翟，吃鱼，声音经文记作“如录”。它出现时，国中将有大水。","traits":[["预兆","见则其国大水"]],"id":98,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/shengyu/"]},
+  {"name":"豪鱼","pinyin":"Háoyú","cat":"水族","scroll":"中山经","source":"中山经·渠猪之山","orig":"","desc":"渠猪水的豪鱼形似鲔，赤嘴、赤尾、赤羽。经文说它可以治白癣。","traits":[],"id":99,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial%20Encyclopaedia%20-%20Animal%20Kingdom%20-%20pic426%20-%20%E8%B1%AA%E9%AD%9A%E5%9C%96.png"]},
+  {"name":"赤熊","pinyin":"Chìxióng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头赤毛巨熊，出没于山林深处。","traits":[],"id":100,"redraw":["依图鉴设定绘制"]},
+  {"name":"蓐收","pinyin":"Rùshōu","cat":"神兽","scroll":"西山经","source":"西山经·泑山","orig":"西方蓐收，左耳有蛇，乘两龙。","desc":"《西山经》记蓐收居于泑山。《海外西经》称它是西方之神，左耳有蛇，乘着两条龙。《淮南子·时则训》又将其与秋相配。","traits":[],"id":101,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","quoteCite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","quoteLabel":"《海外西经》节选","redraw":["依古籍原文重绘"]},
+  {"name":"孰湖","pinyin":"Shúhú","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·崦嵫之山","orig":"有兽焉，其状马身而鸟翼，人面蛇尾，是好举人，名曰孰湖。","desc":"孰湖生在崦嵫山，马身鸟翼，人面蛇尾，喜欢把人举起来。","traits":[["形貌","马身鸟翼，人面蛇尾"],["栖地","崦嵫之山"]],"id":102,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/shuhu/"]},
+  {"name":"诸怀","pinyin":"Zhūhuái","cat":"凶兽","scroll":"北山经","source":"北山经·北岳之山","orig":"有兽焉，其状如牛，而四角、人目、彘耳，其名曰诸怀，其音如鸣雁，是食人。","desc":"诸怀形似牛，长四角、人眼、猪耳，叫声像大雁，会吃人。","traits":[["鸣声","其音如鸣雁"]],"id":103,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zhuhuai/"]},
+  {"name":"鸱","pinyin":"Chī","cat":"异鸟","scroll":"西山经","source":"西山经·三危之山","orig":"","desc":"三危山的鸱只有一个头，却长着三个身子。经文还以一种异字鸟名比拟其形貌。","traits":[["栖地","三危之山"]],"id":104,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"鳛鳛鱼","pinyin":"Xíxíyú","cat":"水族","scroll":"北山经","source":"北山经·涿光之山","orig":"其状如鹊而十翼，鳞皆在羽端，其音如鹊。","desc":"涿光山的嚣水中有鳛鳛鱼，形似鹊，长十翼，鳞在羽端，声音也如鹊。经文称它可以御火，食之不瘅。","traits":[["效用","御火，食之不瘅"]],"id":105,"searchAlias":"鰼鰼之鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xixiyu/"]},
+  {"name":"獜羊","pinyin":"Línyáng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头在崦嵫山绝壁上腾跃的岩羊，头上的角弯曲如环。","traits":[],"id":106,"redraw":["依图鉴设定绘制"]},
+  {"name":"白帝少昊","pinyin":"Shàohào","cat":"神兽","scroll":"西山经","source":"西山经·长留之山","orig":"","desc":"白帝少昊居于长留山。山中诸兽尾有花纹，诸鸟头有花纹。经文说这里的神掌管“反景”。《大荒东经》另记东海之外有少昊之国。","traits":[["居所","长留之山"]],"id":107,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"青耕","pinyin":"Qīnggēng","cat":"瑞兽灵兽","scroll":"中山经","source":"中山经·堇理之山","orig":"有鸟焉，其状如鹊，青身白喙，白目白尾，名曰青耕，可以御疫，其鸣自叫。","desc":"青耕像喜鹊，身青，喙、眼、尾皆白，鸣声像在呼唤自己。经文说它可以御疫。","traits":[["形貌","状如鹊，青身，白喙白目白尾"],["鸣声","其鸣自叫"]],"id":108,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic140_-_%E9%9D%92%E8%80%95%E5%9C%96.png"]},
+  {"name":"山𤟤","pinyin":"Shānhuī","cat":"凶兽","scroll":"北山经","source":"北山经·狱法之山","orig":"","desc":"山𤟤像狗而有人面，擅长投掷，见人便笑，行走如风。经文以它出现预示天下将起大风，兽名也常写成山挥。","traits":[],"id":109,"searchAlias":"山挥","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明《山海经图绘全像》","https://chinamythica.com/zh/shanhui/"]},
+  {"name":"狰鸟","pinyin":"Zhēngniǎo","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只鸣声像钟磬的赤褐色鸟，想象它经常出现在耆童所在的山谷。","traits":[],"id":110,"redraw":["依图鉴设定绘制"]},
+  {"name":"鳋鱼","pinyin":"Sāoyú","cat":"水族","scroll":"西山经","source":"西山经·鸟鼠同穴之山","orig":"其中多鳋鱼，其状如鳣鱼，动则其邑有大兵。","desc":"鸟鼠同穴山的渭水里有鳋鱼，形似鳣鱼。经文说它一旦有动静，当地便会发生兵事。","traits":[["预兆","动则其邑有大兵"]],"id":111,"searchAlias":"鱃鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"赤豹","pinyin":"Chìbào","cat":"陆兽","scroll":"古籍补遗","source":"楚辞·九歌·山鬼","orig":"","desc":"《楚辞·九歌·山鬼》写山鬼乘赤豹、以花纹狸相随。《西山经》另以赤豹比拟狰的形貌。","traits":[],"id":112,"cite":"https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E4%B9%9D%E6%AD%8C#山鬼","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/chibao/"]},
+  {"name":"西次四经山祭","pinyin":"Xī Cì Sì Jīng Shānjì","cat":"神兽","scroll":"西山经","source":"西山经·西次四经","orig":"","desc":"西次四经从阴山到崦嵫，共十九山。篇末记以白鸡、稻米、白菅祭山，可由此了解同一山系的祭礼。","traits":[],"id":113,"searchAlias":"鸟鼠神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"丹雀","pinyin":"Dānquè","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只红雀口衔熟谷，飞落到新开垦的田间。","traits":[],"id":114,"redraw":["依图鉴设定绘制"]},
+  {"name":"䍶䍶","pinyin":"Dòngdòng","cat":"凶兽","scroll":"北山经","source":"北山经·泰戏之山","orig":"","desc":"泰戏山的䍶䍶形似羊，独角独眼，眼长在耳后，鸣声像在叫自己的名字。","traits":[],"id":115,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 鄧玉函《山海经图》","https://chinese-mythology.com/en/wiki/dong-dong/"]},
+  {"name":"鵸鵌","pinyin":"Qítú","cat":"异鸟","scroll":"西山经","source":"西山经·翼望之山","orig":"有鸟焉，其状如乌，三首六尾而善笑，名曰鵸鵌，服之使人不厌，又可以御凶。","desc":"翼望山的鵸鵌形似乌鸦，三首六尾，善笑。经文说服之可以避免梦魇，还可以御凶。","traits":[["形貌","状如乌，三首六尾"]],"id":116,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qiyu/"]},
+  {"name":"𩶯魮鱼","pinyin":"Yūnpíyú","cat":"水族","scroll":"西山经","source":"西山经·鸟鼠同穴之山","orig":"","desc":"滥水的𩶯魮鱼形似倒扣的小锅，长鸟首、鱼翼和鱼尾，声音如磬，能生珠玉。有引本也称它为文魮鱼。","traits":[],"id":117,"searchAlias":"如鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"文狸","pinyin":"Wénlí","cat":"陆兽","scroll":"古籍补遗","source":"楚辞·九歌·山鬼","orig":"乘赤豹兮从文狸。","desc":"《楚辞·九歌·山鬼》描绘山鬼乘赤豹、带着文狸同行。“文狸”通常可理解为有花纹的狸。","traits":[],"id":118,"cite":"https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E4%B9%9D%E6%AD%8C#山鬼","redraw":["古图参考 · 清门应兆补绘《离骚图》","https://c.cnkgraph.com/eBooks/%E5%9B%9B%E5%BA%AB/%E6%AC%BD%E5%AE%9A%E8%A3%9C%E7%B9%AA%E8%95%AD%E9%9B%B2%E5%BE%9E%E9%9B%A2%E9%A8%B7%E5%85%A8%E5%9C%96%20%E6%B8%85/%E5%8D%B7%E4%B8%8A.pdf#page=114"]},
+  {"name":"飞廉","pinyin":"Fēilián","cat":"神兽","scroll":"古籍补遗","source":"楚辞·离骚","orig":"","desc":"《楚辞·离骚》中有飞廉在身后奔走。古注常把飞廉解释为风伯，汉晋注释传统另有鹿身、雀头、生角、豹纹、蛇尾的形貌。","traits":[],"id":119,"searchAlias":"蜚廉","cite":"https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E9%9B%A2%E9%A8%B7","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/feilian/"]},
+  {"name":"天鹿","pinyin":"Tiānlù","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"汉书·西域传上","orig":"","desc":"《汉书·西域传上》记乌弋山离出产桃拔。孟康注称桃拔似鹿而尾长，一角的或称天鹿，两角的或称辟邪。","traits":[],"id":120,"cite":"https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8A#烏弋山離國","redraw":["据《汉书》孟康注绘制","https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8A#烏弋山離國"]},
+  {"name":"独𤞞","pinyin":"Dúgǔ","cat":"凶兽","scroll":"北山经","source":"北山经·北嚣之山","orig":"","desc":"北嚣山的独𤞞形似虎，白身、狗头、马尾、猪鬃。兽名也见其他写法。","traits":[["栖地","北嚣之山"]],"id":121,"searchAlias":"独狖","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E7%8D%A8%F0%A4%9E%9E.jpg"]},
+  {"name":"象蛇","pinyin":"Xiàngshé","cat":"异鸟","scroll":"北山经","source":"北山经·阳山","orig":"有鸟焉，其状如雌雉，而五采以文，是自为牝牡，名曰象蛇，其鸣自詨。","desc":"北山阳山有一种雌雉模样的鸟，身有五彩花纹，能自为牝牡，叫声好像在喊自己的名字。","traits":[],"id":122,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xiangshe/"]},
+  {"name":"苍兕","pinyin":"Cāngsì","cat":"水族","scroll":"古籍补遗","source":"史记·齐太公世家及古注","orig":"","desc":"《史记》记姜太公渡河时呼“苍兕”号令军众。马融注认为是舟楫官名，王充的解释则说苍兕是能覆舟的九头水兽。","traits":[],"id":123,"cite":"https://www11.ihp.sinica.edu.tw/storage/w2_file/3556mfJTzpH.pdf#page=7","redraw":["据王充所记九首水兽形象绘制","https://zh.wikisource.org/wiki/%E8%AB%96%E8%A1%A1/%E6%9B%B8%E8%99%9B%E7%AF%87"]},
+  {"name":"足訾","pinyin":"Zúzī","cat":"陆兽","scroll":"北山经","source":"北山经·蔓联之山","orig":"","desc":"蔓联山的足訾形如禺，有鬣毛、牛尾、带纹样的前肢和马蹄，见人则高声呼叫。","traits":[["栖地","蔓联之山"]],"id":124,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zuzi/"]},
+  {"name":"屏翳","pinyin":"Píngyì","cat":"神兽","scroll":"大荒经","source":"大荒北经·系昆之山","orig":"","desc":"《大荒北经》说蚩尤向风伯、雨师求助，风雨由此而起。《楚辞》旧注中，屏翳有雨师、云师等不同解释。","traits":[],"id":125,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/pingyi/"]},
+  {"name":"通天犀","pinyin":"Tōngtiānxī","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"抱朴子·登涉","orig":"","desc":"《抱朴子·登涉》描写一种通天犀，说它的角中有从根到尖的赤色细纹，并记有佩用其角可分水的方术传说。其他引本有“白理”一说。","traits":[],"id":126,"searchAlias":"白犀","cite":"https://www.shidianguji.com/zh/book/DZ1185/chapter/1kavqyl45ojzm","redraw":["据经文绘制","https://www.shidianguji.com/zh/book/DZ1185/chapter/1kavqyl45ojzm"]},
+  {"name":"长蛇","pinyin":"Chángshé","cat":"凶兽","scroll":"北山经","source":"北山经·大咸之山","orig":"有蛇名曰长蛇，其毛如彘豪，其音如鼓柝。","desc":"大咸山的长蛇长着野猪般的硬毛，叫声像敲击巡夜的木梆。","traits":[["栖地","大咸之山"]],"id":127,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/changshe/"]},
+  {"name":"赤鷩","pinyin":"Chìbì","cat":"异鸟","scroll":"西山经","source":"西山经·小华之山","orig":"","desc":"小华山多赤鷩，经文说这种鸟可以御火。","traits":[["栖地","小华之山"],["效用","可以御火"]],"id":128,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"儵鱼","pinyin":"Shūyú","cat":"水族","scroll":"北山经","source":"北山经·带山","orig":"","desc":"彭水中的儵鱼形似鸡，长赤毛，有三尾、六足、四首，声如鹊。经文说食用它可以解忧。","traits":[],"id":129,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》鯈鱼图","https://chinamythica.com/zh/tiaoyu/"]},
+  {"name":"那父","pinyin":"Nàfù","cat":"陆兽","scroll":"北山经","source":"北山经·灌题之山","orig":"","desc":"那父出自灌题山，形似牛，白尾，鸣声如人高声呼叫。","traits":[["栖地","灌题之山"]],"id":130,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/nafu/"]},
+  {"name":"计蒙","pinyin":"Jìméng","cat":"神兽","scroll":"中山经","source":"中山经·光山","orig":"又东百三十里，曰光山，其上多碧，其下多木。神计蒙处之，其状人身而龙首，恒游于漳渊，出入必有飘风暴雨。","desc":"光山之神计蒙人身龙首，常游于漳渊，出入时会有疾风暴雨。","traits":[["异象","出入必有飘风暴雨"]],"id":131,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jumeng/"]},
+  {"name":"女床鸾鸟","pinyin":"Nǚchuáng Luánniǎo","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·女床之山","orig":"","desc":"女床山的鸾鸟形似翟，有五彩花纹，它出现被视为天下安宁之兆。本条与图鉴中的“鸾鸟”同据此段。","traits":[["栖地","西山经·女床之山"]],"id":132,"searchAlias":"青鸾","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《新刻山海经图》","https://chinamythica.com/zh/luan/"]},
+  {"name":"軨軨","pinyin":"Línglíng","cat":"凶兽","scroll":"东山经","source":"东山经·空桑之山","orig":"","desc":"空桑山的軨軨形如牛，身有虎纹，鸣声记作“如钦”，也像在叫自己的名字。它出现预示天下大水。","traits":[],"id":133,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/lingling/"]},
+  {"name":"鴖","pinyin":"Mín","cat":"异鸟","scroll":"西山经","source":"西山经·符禺之山","orig":"其鸟多鴖，其状如翠而赤喙，可以御火。","desc":"符禺山多鴖，形似翠鸟，生红嘴，经文说可以御火。","traits":[["栖地","符禺之山"],["效用","可以御火"]],"id":134,"searchAlias":"岷","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"滑鱼","pinyin":"Huáyú","cat":"水族","scroll":"北山经","source":"北山经·求如之山","orig":"滑水出焉，而西流注于诸毗之水。其中多滑鱼，其状如鱓，赤背，其音如梧，食之已疣。","desc":"滑水里的滑鱼形似鳝，背红，叫声在经文中写作“如梧”。古人相信食之可治疣。","traits":[["效用","食之已疣"]],"id":135,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic413_-_%E6%BB%91%E9%AD%9A%E5%9C%96.svg"]},
+  {"name":"飞鼠","pinyin":"Fēishǔ","cat":"陆兽","scroll":"北山经","source":"北山经·天池之山","orig":"","desc":"天池山有一种飞鼠，兔身鼠头，用背飞行。经文称此山无草木。现代可借鼯鼠想象滑翔形态，但这种对应尚不能确定。","traits":[["栖地","天池之山"]],"id":136,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/feishu/"]},
+  {"name":"涉䖪","pinyin":"Shèhuò","cat":"神兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象和山的九条水流旁栖有一种灵兽，穿行于深谷与苍玉之间。","traits":[],"id":137,"redraw":["依图鉴设定绘制"]},
+  {"name":"鸾鸟","pinyin":"Luánniǎo","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·女床之山","orig":"有鸟焉，其状如翟而五采文，名曰鸾鸟，见则天下安宁。","desc":"女床山有一种鸾鸟，形似长尾雉而披五彩花纹，出现时天下安宁。《海外西经》另有鸾鸟自歌的记载。","traits":[["栖地","女床之山"],["预兆","见则天下安宁"]],"id":138,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/luan/"]},
+  {"name":"獝狂","pinyin":"Xùkuáng","cat":"凶兽","scroll":"古籍补遗","source":"后汉书·礼仪中（注文）","orig":"獝狂，无头鬼。","desc":"张衡《东京赋》写到斮杀獝狂，《后汉书·礼仪中》的注引录了这段文字，并引《埤苍》称獝狂是无头鬼。","traits":[],"id":139,"cite":"https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B795","quoteLabel":"古籍注文","redraw":["据《后汉书》注所引《埤苍》绘制","https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B795"]},
+  {"name":"鶌鶋","pinyin":"Qūjū","cat":"异鸟","scroll":"北山经","source":"北山经·马成之山","orig":"","desc":"马成山的鶌鶋像乌鸦，白头青身、黄足，自鸣其名。经文说食之不饥，并记“可以已寓”。","traits":[],"id":140,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/quju/"]},
+  {"name":"水马","pinyin":"Shuǐmǎ","cat":"水族","scroll":"北山经","source":"北山经·求如之山","orig":"其中多水马，其状如马，文臂牛尾，其音如呼。","desc":"水马生活在滑水，形似马，前肢带纹样，长牛尾，鸣声如人的呼喊。","traits":[["形貌","状如马，文臂牛尾"],["鸣声","其音如呼"]],"id":141,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明《山海经图绘全像》","https://chinamythica.com/zh/shuima/"]},
+  {"name":"居暨","pinyin":"Jūjì","cat":"陆兽","scroll":"北山经","source":"北山经·梁渠之山","orig":"","desc":"梁渠山的居暨形似刺猬，背生赤毛，声音像小猪哼叫。","traits":[["栖地","北山经·梁渠之山"]],"id":142,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/juji/"]},
+  {"name":"泰逢","pinyin":"Tàiféng","cat":"神兽","scroll":"中山经","source":"中山经·和山","orig":"吉神泰逢司之，其状如人而虎尾，是好居于萯山之阳，出入有光。泰逢神动天地气也。","desc":"泰逢是和山之吉神，人形虎尾，喜欢住在萯山南面，出入时身上发光。经文说它能调动天地之气。","traits":[],"id":143,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/taifeng/"]},
+  {"name":"比肩兽","pinyin":"Bǐjiānshòu","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"尔雅·释地","orig":"西方有比肩兽焉，与邛邛岠虚比。","desc":"《尔雅·释地》的比肩兽是蹷。它为邛邛距虚咬取甘草，遇险时则由邛邛距虚背走。《吕氏春秋·不广》也记有相近故事。","traits":[],"id":144,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83"]},
+  {"name":"朱獳","pinyin":"Zhūrú","cat":"凶兽","scroll":"东山经","source":"东山经·耿山","orig":"","desc":"耿山有朱獳，形似狐而有鱼翼，鸣声像在叫自己的名字。它现身被看作国中将有恐慌的预兆。","traits":[],"id":145,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zhuru/"]},
+  {"name":"付","pinyin":"Fú","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种淡羽长尾的水鸟，常潜入山泽捕鱼。","traits":[],"id":146,"redraw":["依图鉴设定绘制"]},
+  {"name":"何罗鱼","pinyin":"Héluóyú","cat":"水族","scroll":"北山经","source":"北山经·谯明之山","orig":"谯水出焉，西流注于河。其中多何罗之鱼，一首而十身，其音如吠犬，食之已癰。","desc":"谯水的何罗鱼一头十身，叫声像狗。经文说食用它可以治痈肿。","traits":[["鸣声","其音如吠犬"],["效用","食之已痈"]],"id":147,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清 · 汪绂《山海经存》","https://www.sohu.com/a/314195421_681852"]},
+  {"name":"辣辣","pinyin":"Làlà","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头能够在风雪中登上高岭的岩羊。","traits":[],"id":148,"redraw":["依图鉴设定绘制"]},
+  {"name":"武罗","pinyin":"Wǔluó","cat":"神兽","scroll":"中山经","source":"中山经·青要之山","orig":"","desc":"武罗掌管作为帝之密都的青要山。它人面豹纹，细腰白齿，耳中戴鐻，鸣声如玉相击。","traits":[],"id":149,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/wuluo/"]},
+  {"name":"并封","pinyin":"Bìngfēng","cat":"瑞兽灵兽","scroll":"海外经","source":"海外西经·巫咸国东","orig":"并封在巫咸东，其状如彘，前后皆有首，黑。","desc":"并封在巫咸之东，形似黑猪，前后各有一个头。《周书·王会解》另见同样有前后两首的屏蓬。","traits":[["栖地","海外西经·巫咸国东"]],"id":150,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/bingfeng/"]},
+  {"name":"姑逢獙獙","pinyin":"Gūféng Bìbì","cat":"凶兽","scroll":"东山经","source":"东山经·姑逢之山","orig":"有兽焉，其状如狐而有翼，其音如鸿雁，其名曰獙獙，见则天下大旱。","desc":"獙獙形似狐狸，有翼，鸣声像鸿雁。经文以它出现为天下大旱之兆。本条与图鉴中的另一幅獙獙图同据姑逢山一段。","traits":[["鸣声","音如鸿雁"],["预兆","见则天下大旱"]],"id":151,"searchAlias":"獙","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》獙獙图","https://chinamythica.com/zh/bibi/"]},
+  {"name":"白翟","pinyin":"Báidí","cat":"异鸟","scroll":"西山经","source":"西山经·盂山","orig":"","desc":"盂山并列白雉和白翟。白翟通常可理解为白色的长尾雉类。","traits":[],"id":152,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"柢山鯥","pinyin":"Dǐshān Lù","cat":"水族","scroll":"南山经","source":"南山经·柢山","orig":"","desc":"《南山经》柢山的鯥形如牛，生蛇尾，胁下有翼，居山陵。经文还说它冬死夏生。","traits":[],"id":153,"searchAlias":"鯥鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"象","pinyin":"Xiàng","cat":"陆兽","scroll":"海内经","source":"海内南经·巴蛇食象","orig":"","desc":"《海内南经》用象来描写巴蛇的体量，称巴蛇吞象后要过三年才排出骨头。","traits":[],"id":154,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93"]},
+  {"name":"骄虫","pinyin":"Jiāochóng","cat":"神兽","scroll":"中山经","source":"中山经·平逢之山","orig":"","desc":"骄虫是平逢山的神，貌如人而有两个头。经文把它与螫虫、蜂蜜之庐联系起来，并记了祭祀用雄鸡的仪节。","traits":[["居所","平逢之山"]],"id":155,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jiaochong/"]},
+  {"name":"乘黄","pinyin":"Chénghuáng","cat":"瑞兽灵兽","scroll":"海外经","source":"海外西经·白民之国","orig":"白民之国在龙鱼北，白身披发。有乘黄，其状如狐，其背上有角，乘之寿二千岁。","desc":"白民国有乘黄，外形像狐狸，角长在背上。经文说乘它可以活到两千岁。","traits":[["异能","乘之寿二千岁"],["栖地","海外西经·白民之国"]],"id":156,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/chenghuang/"]},
+  {"name":"合窳","pinyin":"Héyǔ","cat":"凶兽","scroll":"东山经","source":"东山经·剡山","orig":"有兽焉，其状如彘而人面，黄身而赤尾，其名曰合窳，其音如婴儿。是兽也，食人，亦食虫蛇，见则天下大水。","desc":"剡山的合窳像猪而生人面，黄身红尾，声音如同婴儿。它既吃人，也吃虫蛇，出现被视为天下大水的征兆。","traits":[["预兆","见则天下大水"]],"id":157,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/heyu/"]},
+  {"name":"白翰","pinyin":"Báihàn","cat":"异鸟","scroll":"西山经","source":"西山经·嶓冢之山","orig":"","desc":"嶓冢山的鸟类名录里同时有白翰和赤鷩。郭璞将白翰解释为白色的雉鸟。","traits":[["栖地","嶓冢之山"]],"id":158,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"鮨鱼","pinyin":"Qíyú","cat":"水族","scroll":"北山经","source":"北山经·北岳之山","orig":"","desc":"诸怀水的鮨鱼有鱼身、犬首，鸣声像婴儿。经文说食之可治狂。","traits":[["形貌","鱼身犬首"]],"id":159,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qiyu-fish/"]},
+  {"name":"领胡","pinyin":"Lǐnghú","cat":"陆兽","scroll":"北山经","source":"北山经·阳山","orig":"","desc":"北山阳山有领胡，形似牛，会发出呼唤自己名字的声音。经文还说食用它可以治狂。","traits":[],"id":160,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/linghu/"]},
+  {"name":"熏池","pinyin":"Xūnchí","cat":"神兽","scroll":"中山经","source":"中山经·敖岸之山","orig":"","desc":"熏池居于中山经的敖岸山。经文记山中常出美玉，同段还记有四角的夫诸。","traits":[],"id":161,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"驺吾","pinyin":"Zōuwú","cat":"瑞兽灵兽","scroll":"海内经","source":"海内北经·林氏国","orig":"林氏国有珍兽，大若虎，五采毕具，尾长于身，名曰驺吾，乘之日行千里。","desc":"林氏国有珍兽驺吾，体大如虎，身具五彩，尾长过身体，乘之可日行千里。后世以仁兽解释驺虞，属于另外的文献传统。","traits":[["形貌","大若虎，五采毕具，尾长于身"],["栖地","海内北经·林氏国"]],"id":162,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》驺虞图","https://chinamythica.com/zh/zouyu/"]},
+  {"name":"犰狳","pinyin":"Qiúyú","cat":"凶兽","scroll":"东山经","source":"东山经·余峨之山","orig":"","desc":"余峨山的犰狳像兔子，生鸟嘴、鸱眼和蛇尾，见人便睡，叫声像在呼唤自己的名字。它出现预示蝗害。","traits":[],"id":163,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qiuyu/"]},
+  {"name":"鵁鶄","pinyin":"Jiāojīng","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种青白色的长脚水鸟，常站在溪流浅滩中捕鱼。","traits":[],"id":164,"redraw":["依图鉴设定绘制"]},
+  {"name":"瀤泽鸡足鱼","pinyin":"Huáizé Jīzúyú","cat":"水族","scroll":"北山经","source":"北山经·岳法之山","orig":"其中多抄鱼，其状如鲤而鸡足，食之已疣。","desc":"岳法山瀤泽水中的鸡足鱼形似鲤，生着鸡一样的脚。经文说食之可治疣。此鱼在不同传本中写作抄鱼、䲃鱼等。","traits":[["效用","食之已疣"]],"id":165,"searchAlias":"鳋鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E4%B2%83%E9%AD%9A.jpg"]},
+  {"name":"从从","pinyin":"Cóngcóng","cat":"陆兽","scroll":"东山经","source":"东山经·枸状之山","orig":"有兽焉，其状如犬，六足，其名曰从从，其鸣自詨。","desc":"栒状山的从从形似狗，却有六足，鸣声像在喊自己的名字。","traits":[["鸣声","其鸣自詨"],["栖地","东山经·枸状之山"]],"id":166,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/congcong/"]},
+  {"name":"耕父","pinyin":"Gēngfù","cat":"神兽","scroll":"中山经","source":"中山经·丰山","orig":"","desc":"耕父居丰山，常游于清泠之渊，出入时发光。经文以它出现预示国中将有败事。","traits":[],"id":167,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》耕父图","https://chinamythica.com/zh/gengfu/"]},
+  {"name":"吉量","pinyin":"Jíliáng","cat":"瑞兽灵兽","scroll":"海内经","source":"海内北经·犬封国","orig":"","desc":"犬封国的吉量白身红鬃，眼如黄金。经文说乘它可享千年寿命。","traits":[["栖地","海内北经·犬封国"]],"id":168,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93","redraw":["古图参考 · 明蒋应镐《山海经图》","https://xiaoan.web.fc2.com/dongyahanxue/paper/2018T/15.pdf#page=3"]},
+  {"name":"猲狙","pinyin":"Géjū","cat":"凶兽","scroll":"东山经","source":"东山经·北号之山","orig":"有兽焉，其状如狼，赤首鼠目，其音如豚，名曰猲狙，是食人。","desc":"北号山的猲狙形似狼，红头、鼠眼，低吼如猪叫，会吃人。","traits":[["形貌","状如狼，赤首鼠目"],["鸣声","其音如豚"]],"id":169,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/heju/"]},
+  {"name":"鸜鹆","pinyin":"Qúyù","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种通体多黑羽、飞羽有白斑的灵巧鸟，能学别的鸟和人发声。","traits":[],"id":170,"redraw":["依图鉴设定绘制"]},
+  {"name":"象蛇鱼","pinyin":"Xiàngshéyú","cat":"水族","scroll":"北山经","source":"北山经·景山","orig":"","desc":"中山经荆山山系的景山发源雎水，水中多丹粟和文鱼。“象蛇”则是北山阳山所记的一种鸟。","traits":[],"id":171,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文场景绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"精精","pinyin":"Jīngjīng","cat":"陆兽","scroll":"东山经","source":"东山经·踇隅之山","orig":"其状如牛而马尾，名曰精精，其鸣自訆。","desc":"踇隅山有一种兽叫精精，形似牛，却拖着马尾，叫声好像在呼唤自己的名字。","traits":[["形貌","状如牛而马尾"]],"id":172,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic113_-_%E7%95%A2%E6%96%B9%E5%9C%96.png"]},
+  {"name":"于儿","pinyin":"Yú'ér","cat":"神兽","scroll":"中山经","source":"中山经·夫夫之山","orig":"","desc":"于儿居于夫夫山，呈人身而操两蛇，常游于江渊，出入时有光。","traits":[["居所","夫夫之山"]],"id":173,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yuer/"]},
+  {"name":"䑏疏","pinyin":"Quánshū","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·带山","orig":"有兽焉，其状如马，一角有错，其名曰䑏疏，可以辟火。","desc":"带山的䑏疏状如马，生一角，角上有交错的纹理。经文说它可以辟火。","traits":[["栖地","北山经·带山"],["效用","可以辟火"]],"id":174,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》䑏疏图","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Animal_Kingdom_-_pic259.svg"]},
+  {"name":"蜚","pinyin":"Fēi","cat":"凶兽","scroll":"东山经","source":"东山经·太山","orig":"有兽焉，其状如牛而白首，一目而蛇尾，其名曰蜚，行水则竭，行草则死，见则天下大疫。","desc":"太山的蜚形似牛，白首、独目、蛇尾。经文说它入水则水竭，过草则草枯，出现预示天下大疫。","traits":[["灾威","行水则竭，行草则死"],["预兆","见则天下大疫"]],"id":175,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/fei/"]},
+  {"name":"黄鸟","pinyin":"Huángniǎo","cat":"异鸟","scroll":"北山经","source":"北山经·轩辕之山","orig":"","desc":"北山轩辕山有黄鸟，状如枭而白首，叫声像在唤自己的名字。经文说吃了它可以使人不妒。","traits":[],"id":176,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"茈鱼","pinyin":"Zǐyú","cat":"水族","scroll":"东山经","source":"东山经·东始之山","orig":"","desc":"东始山泚水中的茈鱼形似鲋，一首十身，气味像蘪芜。经文还记“食之不䊧”，古注多从肠胃症状解释。","traits":[],"id":177,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/ziyu/"]},
+  {"name":"麖","pinyin":"Jīng","cat":"陆兽","scroll":"中山经","source":"中山经·尸山、女几之山","orig":"","desc":"麖是经文列举的兽类，见于《中山经》的尸山与女几山等处。相关段落只记当地有麖。","traits":[],"id":178,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"鹿吴神","pinyin":"Lùwúshén","cat":"神兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"依托鹿吴山与泽更水的地貌设想的一位山神，守护山中的矿藏和水源。","traits":[],"id":179,"redraw":["依图鉴设定绘制"]},
+  {"name":"孟槐","pinyin":"Mènghuái","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·谯明之山","orig":"有兽焉，其状如貆而赤豪，其音如榴榴，名曰孟槐，可以御凶。","desc":"孟槐形似貆，生赤色硬毛，鸣声如“榴榴”。古人认为它可以御凶。","traits":[["鸣声","其音如「榴榴」"],["效用","可以御凶"]],"id":180,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/menghuai/"]},
+  {"name":"峳峳","pinyin":"Yóuyóu","cat":"凶兽","scroll":"东山经","source":"东山经·䃌山","orig":"","desc":"䃌山有峳峳，状如马，生羊目、四角、牛尾，声音像狗吠。经文以它出现预示国中多狡客。","traits":[],"id":181,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"鵸䳜","pinyin":"Qítú","cat":"异鸟","scroll":"北山经","source":"北山经·带山","orig":"","desc":"带山的鵸䳜像乌鸦，身有五彩赤纹，兼具雌雄。经文说食之不疽。它与翼望山三首六尾的鵸鵌应分开阅读。","traits":[["效用","食之不疽"]],"id":182,"searchAlias":"鵸鵌鸟","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明万历金陵刻本《山海经图绘全像》","https://commons.wikimedia.org/wiki/File:%E9%B5%B8%E4%B3%9C.jpg"]},
+  {"name":"䲃鱼","pinyin":"Qiúyú (北山)","cat":"水族","scroll":"古籍补遗","source":"太平御览·鳞介部（引山海经）","orig":"","desc":"《太平御览》引《山海经》记狱法山的瀤泽水有䲃鱼，形似鲤而生鸡足，食之已疣。另一传本在此称它为抄鱼。","traits":[],"id":183,"cite":"https://ctext.org/text.pl?if=gb&node=410079&remap=gb","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E4%B2%83%E9%AD%9A.jpg"]},
+  {"name":"敦头𩣡马","pinyin":"","cat":"陆兽","scroll":"北山经","source":"北山经·敦头之山","orig":"","desc":"敦头山的旄水中有白身的𩣡马，生一角、牛尾，声音如人在呼唤。本条与图鉴中的𩣡马同据此段。","traits":[["栖地","敦头之山"]],"id":184,"searchAlias":"白马","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%F0%A9%A3%A1%E9%A6%AC.jpg"]},
+  {"name":"开明兽","pinyin":"Kāimíngshòu","cat":"神兽","scroll":"海内经","source":"海内西经·昆仑南渊","orig":"昆仑南渊深三百仞。开明兽身大类虎而九首，皆人面，东向立昆仑上。","desc":"昆仑墟的九门有开明兽守卫。它身形大如虎，颈上生九颗人面头颅，面向东方立在昆仑之上。","traits":[],"id":185,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/kaimingshou/"]},
+  {"name":"耳鼠","pinyin":"Ěrshǔ","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·丹熏之山","orig":"","desc":"耳鼠状如鼠，兔首麋身，声如犬吠，能用尾飞行。经文说食之不䐆，并称它可以御百毒。","traits":[],"id":186,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明蒋应镐《山海经图绘全像》","https://commons.wikimedia.org/wiki/File:%E8%80%B3%E9%BC%A0.jpg"]},
+  {"name":"北号猲狙","pinyin":"Běiháo Héjū","cat":"凶兽","scroll":"东山经","source":"东山经·北号之山","orig":"","desc":"猲狙在北号山，形似狼，红头鼠眼，发出如猪一般的声音，会吃人。本条与图鉴中的“猲狙”同据此段。","traits":[["栖地","北号之山"]],"id":187,"searchAlias":"猲","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》猲狙图","https://chinamythica.com/zh/xieju/"]},
+  {"name":"䴔","pinyin":"Jiāo","cat":"异鸟","scroll":"北山经","source":"北山经·蔓联之山","orig":"","desc":"蔓联山的䴔成群而居，结伴飞行，羽毛如雌雉，鸣声如在自呼。经文说食之已风。","traits":[["效用","食之已风"]],"id":188,"searchAlias":"付付","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"蒲夷之鱼","pinyin":"Púyí Yú","cat":"水族","scroll":"北山经","source":"北山经·碣石之山","orig":"绳水出焉，而东流注于河，其中多蒲夷之鱼。","desc":"蒲夷鱼见于碣石山的绳水。经文只记这种鱼数量很多。","traits":[],"id":189,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"犛牛","pinyin":"Máoniú","cat":"陆兽","scroll":"北山经","source":"北山经·潘侯之山","orig":"","desc":"潘侯山有一种像牛的兽，四节生毛，古本有称其为旄牛的说法。","traits":[["栖地","潘侯之山"]],"id":190,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"夔","pinyin":"Kuí","cat":"神兽","scroll":"大荒经","source":"大荒东经·流波山","orig":"东海中有流波山，入海七千里。其上有兽，状如牛，苍身而无角，一足，出入水则必风雨，其光如日月，其声如雷，其名曰夔。黄帝得之，以其皮为鼓，橛以雷兽之骨，声闻五百里，以威天下。","desc":"东海流波山的夔形似苍牛，无角，只有一足，出入水时风雨随至，光如日月，声如雷。黄帝用它的皮做鼓，鼓声传到五百里外。","traits":[],"id":191,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 明 · 胡文焕《新刻山海经图》","https://www.shanhaishuyi.com/yokai/kui/"]},
+  {"name":"孟极","pinyin":"Mèngjí","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·石者之山","orig":"有兽焉，其状如豹，而文题白身，名曰孟极，是善伏，其鸣自呼。","desc":"孟极形似豹，身体白，头额有纹，擅长潜伏，鸣声像在叫自己的名字。","traits":[["栖地","石者之山"]],"id":192,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/mengji/"]},
+  {"name":"凿齿","pinyin":"Záochǐ","cat":"凶兽","scroll":"海外经","source":"海外南经·昆仑虚东","orig":"","desc":"《海外南经》记羿在寿华之野射杀凿齿，凿齿持盾。另说凿齿还持戈，獠牙像凿子的说法可见古注。","traits":[],"id":193,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93"]},
+  {"name":"白鵺","pinyin":"Báiyè","cat":"异鸟","scroll":"北山经","source":"北山经·单张之山","orig":"有鸟焉，其状如雉，而文首、白翼、黄足，名曰白鵺，食之已嗌痛，可以已痸。","desc":"白鵺形似雉，头有花纹，白翼黄足。经文说食之可治咽喉痛及痸，后者常释为古人所说的痫病。","traits":[["栖地","单张之山"]],"id":194,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明蒋应镐《山海经图绘全像》","https://commons.wikimedia.org/wiki/File:%E7%99%BD%E9%B5%BA.jpg"]},
+  {"name":"蛫","pinyin":"Guǐ","cat":"水族","scroll":"中山经","source":"中山经·即公之山","orig":"","desc":"蛫见于即公山，形似龟，白身赤首。经文说可以御火。","traits":[],"id":195,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/gui/"]},
+  {"name":"羚羊","pinyin":"Língyáng","cat":"陆兽","scroll":"北山经","source":"北山经·涿光之山等","orig":"","desc":"《北山经》涿光山的兽类名录中多麢羊。北次三经的归山又以麢羊比拟当地的一种四角异兽。","traits":[],"id":196,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"人面蛇身神","pinyin":"Rénmiàn Shéshēn Shén","cat":"神兽","scroll":"北山经","source":"北山经·北次一经","orig":"其神皆人面蛇身。","desc":"北山首经从单狐山到堤山，共二十五山，诸山之神均为人面蛇身。篇末记有用雄鸡、猪和珪祭祀的仪节。","traits":[],"id":197,"searchAlias":"人面马身神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"幽鴳","pinyin":"Yōuyàn","cat":"瑞兽灵兽","scroll":"北山经","source":"北山经·边春之山","orig":"","desc":"幽鴳像禺，身上有花纹，善笑，见人便卧，鸣声像在呼唤自己。","traits":[["栖地","边春之山"]],"id":198,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/youe/"]},
+  {"name":"猰貐","pinyin":"Yàyǔ","cat":"凶兽","scroll":"北山经","source":"北山经·少咸之山","orig":"","desc":"《北山经》的窫窳赤身如牛，人面马足，会吃人。《海内西经》又记危与贰负杀死窫窳，昆仑诸巫持药救治。《淮南子·本经训》另载羿诛窫窳。","traits":[],"id":199,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》窫窳图","https://chinamythica.com/zh/yayu/"]},
+  {"name":"竦斯","pinyin":"Sǒngsī","cat":"异鸟","scroll":"北山经","source":"北山经·灌题之山","orig":"有鸟焉，其状如雌雉而人面，见人则跃，名曰竦斯，其鸣自呼也。","desc":"竦斯形似雌雉，有人的脸。它见人便跳跃，鸣声像在叫自己的名字。","traits":[["栖地","灌题之山"]],"id":200,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/songsi/"]},
+  {"name":"䱻鱼","pinyin":"Huáyú (东山)","cat":"水族","scroll":"东山经","source":"东山经·子桐之山","orig":"","desc":"子桐山的子桐水有䱻鱼，生鱼身鸟翼，出入有光，音如鸳鸯。经文以它现身预示天下大旱。","traits":[],"id":201,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"麢","pinyin":"Líng","cat":"陆兽","scroll":"西山经","source":"西山经·翠山","orig":"","desc":"翠山的兽类名录里有麢，与旄牛、麝并列。麢一般解释为羚类动物。","traits":[],"id":202,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"马身人面神","pinyin":"Mǎshēn Rénmiàn","cat":"神兽","scroll":"北山经","source":"北山经·北次三经","orig":"凡北次三经之首，自太行之山以至于无逢之山，凡四十六山，万二千三百五十里。其神状皆马身而人面者廿神。","desc":"北次三经从太行到无逢共有四十六山，篇末记载其中有二十位马身人面的神。","traits":[],"id":203,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"騊駼","pinyin":"Táotú","cat":"瑞兽灵兽","scroll":"海外经","source":"海外北经·北海内","orig":"","desc":"《海外北经》记北海内有兽形如马，名为騊駼。经文没有写它的颜色。","traits":[],"id":204,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93"]},
+  {"name":"飞蛇","pinyin":"Fēishé","cat":"凶兽","scroll":"中山经","source":"中山经·柴桑之山","orig":"","desc":"柴桑山的物产名录里，飞蛇和白蛇并列。经文没有详写它的外形和飞行方式。","traits":[],"id":205,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制 · 飞行形态为想象","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"橐蜚","pinyin":"Tuófēi","cat":"异鸟","scroll":"西山经","source":"西山经·羭次之山","orig":"其状如枭，人面而一足，曰橐𩇯，冬见夏蛰。","desc":"羭次山有橐𩇯，也写作橐蜚。它形似枭，人面一足，冬天出现，夏天蛰伏。古人说服之可以不畏雷。","traits":[["习性","冬见夏蛰"]],"id":206,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"箴鱼","pinyin":"Zhēnyú","cat":"水族","scroll":"东山经","source":"东山经·栒状之山","orig":"","desc":"栒状山挂水中的箴鱼形似儵，嘴像针一样尖。经文说食用它可以免于疫疾。","traits":[],"id":207,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"狌","pinyin":"Shēng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只善于从草木之间迅疾穿行的小兽。","traits":[],"id":208,"redraw":["依图鉴设定绘制"]},
+  {"name":"彘身八足蛇尾神","pinyin":"Bāzú Shéwěi Shén","cat":"神兽","scroll":"北山经","source":"北山经·北次三经","orig":"","desc":"北次三经记载了十位猪身、八足、蛇尾的山神。篇末说祭祀它们时用一璧埋置。","traits":[],"id":209,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"当康","pinyin":"Dāngkāng","cat":"瑞兽灵兽","scroll":"东山经","source":"东山经·钦山","orig":"有兽焉，其状如豚而有牙，其名曰当康，其鸣自叫，见则天下大穰。","desc":"钦山有兽名当康，形似小猪，生牙，鸣声像在呼唤自己的名字。经文以当康现身为天下丰收的征兆。","traits":[],"id":210,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/dangkang/"]},
+  {"name":"鸣蛇","pinyin":"Míngshé","cat":"凶兽","scroll":"中山经","source":"中山经·鲜山","orig":"鲜水出焉，而北流注于伊水。其中多鸣蛇，其状如蛇而四翼，其音如磬，见则其邑大旱。","desc":"鲜水中的鸣蛇生四翼，声音如敲磬。古人以它的出现预示城邑将有大旱。","traits":[["形貌","状如蛇而四翼"],["预兆","见则其邑大旱"]],"id":211,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/mingshe/"]},
+  {"name":"𪄀𪃑","pinyin":"Bān mào","cat":"异鸟","scroll":"北山经","source":"北山经·北嚣之山","orig":"","desc":"北嚣山的𪄀𪃑像乌鸦而生有人面，白天隐伏，夜间飞行。经文说食之可以治暍，也就是古人所说的中暑一类病症。","traits":[],"id":212,"searchAlias":"付鸟","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"珠蟞鱼","pinyin":"Zhūbiēyú","cat":"水族","scroll":"东山经","source":"东山经·葛山","orig":"","desc":"葛山澧水的珠蟞鱼形似胏而有目，生六足，体内有珠，味酸甘。经文说食之无疠。“胏”的具体释义有异说。","traits":[],"id":213,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zhubiyu/"]},
+  {"name":"狏即","pinyin":"Yíjí","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象这种兽出没在山林晨雾中，走路极轻，很难被人发现。","traits":[],"id":214,"redraw":["依图鉴设定绘制"]},
+  {"name":"东山首经山神","pinyin":"Dōngshān Shǒujīng Shānshén","cat":"神兽","scroll":"东山经","source":"东山经·东次一经","orig":"","desc":"东山首经从樕𧑤山到竹山，共十二山。这一山系的神均为人身龙首，篇末祭法提到犬和鱼。","traits":[],"id":215,"searchAlias":"莱山神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"白鸠","pinyin":"Báijiū","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只白色鸠鸟，借用了古代以鸠寄寓敬老长寿的意象。","traits":[],"id":216,"redraw":["依图鉴设定绘制"]},
+  {"name":"化蛇","pinyin":"Huàshé","cat":"凶兽","scroll":"中山经","source":"中山经·阳山","orig":"阳水出焉，而北流注于伊水。其中多化蛇，其状如人面而豺身，鸟翼而蛇行，其音如叱呼，见则其邑大水。","desc":"阳水的化蛇人面豺身，背生鸟翼，行动如蛇，声音像呵斥。它出现被视为城邑大水之兆。","traits":[["鸣声","其音如叱呼"],["预兆","见则其邑大水"]],"id":217,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/huashe/"]},
+  {"name":"鶌","pinyin":"Qū","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在汾水源头飞鸣的灵鹊。","traits":[],"id":218,"redraw":["依图鉴设定绘制"]},
+  {"name":"仇余鱼","pinyin":"Chóuyúyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一尾在余峨山溪流中游动的红鳞小鱼。","traits":[],"id":219,"redraw":["依图鉴设定绘制"]},
+  {"name":"獜兽","pinyin":"Línshòu","cat":"陆兽","scroll":"中山经","source":"中山经·依轱之山","orig":"","desc":"依轱山有獜，状如犬，生虎爪，爪上有甲。经文另写它的动作，生僻字的释义有异说。本条与图鉴中的“獜”同据此段。","traits":[],"id":220,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"兽身人面神","pinyin":"Shòushēn Rénmiàn","cat":"神兽","scroll":"东山经","source":"东山经·东次二经","orig":"","desc":"东次二经十七山诸神皆兽身人面，头戴兽角。经文记有用鸡和玉璧祀山的礼法。","traits":[],"id":221,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"青鸟","pinyin":"Qīngniǎo","cat":"瑞兽灵兽","scroll":"大荒经","source":"大荒西经·沃之野","orig":"有三青鸟，赤首黑目，一名曰大鵹，一名少鵹，一名曰青鸟。","desc":"《大荒西经》记三青鸟赤首黑目，其中一只就叫青鸟。《海内北经》另说三青鸟为西王母取食。","traits":[],"id":222,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 明蒋应镐《山海经图》","https://chinamythica.com/zh/sanqingniao/"]},
+  {"name":"巴蛇","pinyin":"Bāshé","cat":"凶兽","scroll":"海内经","source":"海内南经·巴蛇","orig":"巴蛇食象，三岁而出其骨，君子服之，无心腹之疾。其为蛇青黄赤黑。","desc":"巴蛇能吞象，三年后才排出象骨。它身有青、黄、赤、黑四色。经文还保留了黑蛇青首的另一种说法。","traits":[],"id":223,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/bashe/"]},
+  {"name":"酸与","pinyin":"Suānyǔ","cat":"异鸟","scroll":"北山经","source":"北山经·景山","orig":"有鸟焉，其状如蛇，而四翼、六目、三足，名曰酸与，其鸣自詨，见则其邑有恐。","desc":"景山的酸与身形像蛇，长四翼、六目、三足，鸣声如在自呼。它出现预示当地将有恐慌。","traits":[["鸣声","其鸣自詨"],["预兆","见则其邑有恐"]],"id":224,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/suanyu/"]},
+  {"name":"薄鱼","pinyin":"Bóyú","cat":"水族","scroll":"东山经","source":"东山经·女烝之山","orig":"石膏水出焉，而西注于鬲水，其中多薄鱼，其状如鳣鱼而一目，其音如欧，见则天下大旱。","desc":"女烝山石膏水里的薄鱼形似鳣鱼，仅有一目，其声记作“如欧”，出现被视为天下大旱之兆。","traits":[["预兆","见则天下大旱"]],"id":225,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/boyu/"]},
+  {"name":"飞狸","pinyin":"Fēilí","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种胁下有翼膜的灵狸，能从高枝间滑翔。","traits":[],"id":226,"redraw":["依图鉴设定绘制"]},
+  {"name":"羊角神","pinyin":"Yángjiǎo Shén","cat":"神兽","scroll":"东山经","source":"东山经·东次三经","orig":"凡东次三经之首，自尸胡之山至于无皋之山，凡九山，六千九百里。其神状皆人身而羊角。","desc":"东次三经从尸胡山到无皋山，共九座山。山神皆人身羊角。篇末还把这类神的出现与风雨水灾相联系。","traits":[],"id":227,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"朏朏","pinyin":"Fěifěi","cat":"瑞兽灵兽","scroll":"中山经","source":"中山经·霍山","orig":"","desc":"霍山的朏朏形似狸，白尾，有鬣毛。经文说饲养它可以解除忧愁。","traits":[["栖地","中山经·霍山"]],"id":228,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/feifei/"]},
+  {"name":"琴虫","pinyin":"Qínchóng","cat":"凶兽","scroll":"大荒经","source":"大荒北经·不咸山附近","orig":"有虫，兽首蛇身，名曰琴虫。","desc":"《大荒北经》记一种虫名琴虫，形为兽首蛇身，记在不咸山和肃慎国附近的段落。","traits":[],"id":229,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://www.shidianguji.com/zh/book/NGJ89241199901461874577/chapter/1lv7jnyao2muh"]},
+  {"name":"䖪鼠","pinyin":"Zīshǔ","cat":"异鸟","scroll":"东山经","source":"东山经·栒状之山","orig":"有鸟焉，其状如鸡而鼠毛，其名曰䖪鼠。","desc":"东山栒状山的䖪鼠像鸡，却长着老鼠一般的毛。经文以它出现预示当地大旱。","traits":[],"id":230,"searchAlias":"付鼠","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"䱤父之鱼","pinyin":"Shūfù Yú","cat":"水族","scroll":"北山经","source":"北山经·阳山","orig":"","desc":"北山阳山的留水中有䱤父鱼，外观近似鲋鱼，鱼头而猪身。经文说食之可以止呕。","traits":[],"id":231,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"白虎灵","pinyin":"Báihǔlíng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头漫步于岷山雪岭中的白虎。","traits":[],"id":232,"redraw":["依图鉴设定绘制"]},
+  {"name":"东次四经神","pinyin":"Dōngsì Shén","cat":"神兽","scroll":"东山经","source":"东山经·东次四经","orig":"","desc":"东次四经从北号山至太山，共八座山。篇末只概括这组山的范围和里程，未单列某一山神的形貌。","traits":[],"id":233,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文场景绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"闻𧲂","pinyin":"","cat":"瑞兽灵兽","scroll":"中山经","source":"中山经·几山","orig":"","desc":"几山的闻𧲂形似猪，黄身、白头、白尾。经文说它出现时天下将起大风。兽名另有闻獜等写法。","traits":[],"id":234,"searchAlias":"闻獜","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"蜚蛭","pinyin":"Fēizhì","cat":"凶兽","scroll":"大荒经","source":"大荒北经·肃慎国附近","orig":"","desc":"《大荒北经》在不咸山与肃慎国的段落之后提到蜚蛭，只说这种虫有四只翅膀。","traits":[],"id":235,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93"]},
+  {"name":"鵹鹕","pinyin":"Líhú","cat":"异鸟","scroll":"东山经","source":"东山经·卢其之山","orig":"","desc":"卢其山沙水的鵹鹕形似鸳鸯，生人脚，叫声像在呼唤自己的名字。经文以它现身预示国中将有土木工程。","traits":[],"id":236,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"鱄鱼","pinyin":"Zhuānyú","cat":"水族","scroll":"南山经","source":"南山经·鸡山","orig":"其中有鱄鱼，其状如鲋而彘毛，其音如豚，见则天下大旱。","desc":"南次三经鸡山的黑水有鱄鱼，形似鲋鱼，却长着猪毛，叫声如小猪。它出现被视为天下大旱的征兆。","traits":[["鸣声","其音如豚"],["预兆","见则天下大旱"]],"id":237,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"夔牛","pinyin":"Kuíniú","cat":"陆兽","scroll":"中山经","source":"中山经·岷山","orig":"","desc":"岷山的兽类中列有夔牛，与犀、象并见。《大荒东经》另有流波山的独足夔，两处记载各有自己的语境。","traits":[],"id":238,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"九凤","pinyin":"Jiǔfèng","cat":"神兽","scroll":"大荒经","source":"大荒北经·北极柜山","orig":"","desc":"《大荒北经》记北极天柜山有神名九凤，九首人面而鸟身。把它与楚地凤鸟传统相联系，是后人的一种解释。","traits":[],"id":239,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jiufeng/"]},
+  {"name":"蠪蛭","pinyin":"Lóngzhì","cat":"瑞兽灵兽","scroll":"中山经","source":"中山经·昆吾之山","orig":"","desc":"昆吾山有蠪蛭，形似长角的猪，叫声如号呼。经文说食之不眯。兽名也写作蠪蚳。","traits":[],"id":240,"searchAlias":"蠪蚳","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"凫徯","pinyin":"Fúxī","cat":"凶兽","scroll":"西山经","source":"西山经·鹿台之山","orig":"有鸟焉，其状如雄鸡而人面，名曰凫徯，其鸣自叫也，见则有兵。","desc":"鹿台山的凫徯形似雄鸡而长人脸，鸣声像在叫自己的名字，出现时被视为将有兵事。","traits":[["鸣声","其鸣自叫"]],"id":241,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/fuxibird/"]},
+  {"name":"鬿雀","pinyin":"Qíquè","cat":"异鸟","scroll":"东山经","source":"东山经·北号之山","orig":"有鸟焉，其状如鸡而白首，鼠足而虎爪，其名曰鬿雀，亦食人。","desc":"北号山的鬿雀形似鸡，白头、鼠足、虎爪，会吃人。","traits":[["栖地","北号之山"]],"id":242,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qique/"]},
+  {"name":"鮯鮯之鱼","pinyin":"GéGé Yú","cat":"水族","scroll":"东山经","source":"东山经·跂踵之山","orig":"","desc":"跂踵山的深泽有鮯鮯鱼，形似鲤鱼，生六足、鸟尾，鸣声像叫自己的名字。","traits":[],"id":243,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"长臂嚣","pinyin":"Chángbì Xiāo","cat":"陆兽","scroll":"西山经","source":"西山经·羭次之山","orig":"","desc":"羭次山的嚣形似禺，长臂，擅投掷。它与《北山经》梁渠之山的四翼嚣鸟是两条不同记载。","traits":[],"id":244,"searchAlias":"嚣兽","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"延维","pinyin":"Yánwéi","cat":"神兽","scroll":"海内经","source":"海内经·苗民之神","orig":"","desc":"延维人首蛇身，身体两侧各有一首，穿紫衣，戴旃冠。经文说人主得而飨食之，可以称霸天下。《庄子》另有形象相近的委蛇。","traits":[],"id":245,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yanwei/"]},
+  {"name":"帝休灵鸟","pinyin":"Dìxiū Niǎo","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只虚构的鸟，想象它栖在少室山的帝休树上，鸣声可以使人平静。帝休本是经文所载的一种树。","traits":[],"id":246,"redraw":["依图鉴设定绘制"]},
+  {"name":"雍和","pinyin":"Yōnghé","cat":"凶兽","scroll":"中山经","source":"中山经·丰山","orig":"有兽焉，其状如猿，赤目、赤喙、黄身，名曰雍和，见则国有大恐。","desc":"丰山的雍和形似猿，赤眼、赤嘴、黄身。经文以它的出现预示国中有大的恐慌。","traits":[["栖地","中山经·丰山"],["预兆","见则国有大恐"]],"id":247,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yonghe/"]},
+  {"name":"付鸡","pinyin":"Fújī","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只有彩斑的山鸡，想象它会在岩间啄食碎石。","traits":[],"id":248,"redraw":["依图鉴设定绘制"]},
+  {"name":"飞鱼","pinyin":"Fēiyú","cat":"水族","scroll":"中山经","source":"中山经·騩山","orig":"其中多飞鱼，其状如豚而赤文，服之不畏雷，可以御兵。","desc":"騩山的正回水中有飞鱼，形似小猪，身上有红纹。经文说服之不畏雷，也可以御兵。","traits":[["效用","不畏雷，可以御兵"]],"id":249,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/feiyu/"]},
+  {"name":"㔮","pinyin":"Nuó","cat":"陆兽","scroll":"中山经","source":"中山经·甘枣之山","orig":"","desc":"甘枣山的㔮像𤠢鼠，前额有花纹。经文说食用它可以治瘿。","traits":[["栖地","甘枣之山"]],"id":250,"searchAlias":"挥鼠","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"玄鸟","pinyin":"Xuánniǎo","cat":"神兽","scroll":"古籍补遗","source":"诗经·商颂·玄鸟","orig":"天命玄鸟，降而生商。","desc":"《诗经·商颂·玄鸟》以玄鸟降临解释商的起源。《史记·殷本纪》另记简狄吞下玄鸟卵而生契。","traits":[["典故","天命玄鸟，降而生商"]],"id":251,"cite":"https://zh.wikisource.org/wiki/%E8%A9%A9%E7%B6%93/%E7%8E%84%E9%B3%A5","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E8%A9%A9%E7%B6%93/%E7%8E%84%E9%B3%A5"]},
+  {"name":"白雉","pinyin":"Báizhì","cat":"瑞兽灵兽","scroll":"西山经","source":"西山经·盂山","orig":"","desc":"越裳献白雉是古代关于远方来朝的故事。白雉也见于《西山经》盂山，与白翟同列。","traits":[],"id":252,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"朱厌","pinyin":"Zhūyàn","cat":"凶兽","scroll":"西山经","source":"西山经·小次之山","orig":"有兽焉，其状如猿，而白首赤足，名曰朱厌，见则大兵。","desc":"小次山的朱厌形似猿，白头、赤足。它出现被看作大战将至的征兆。","traits":[["栖地","小次之山"]],"id":253,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/zhuyan/"]},
+  {"name":"鹍鸡","pinyin":"Kūnjī","cat":"异鸟","scroll":"古籍补遗","source":"楚辞·九辩","orig":"","desc":"《楚辞·九辩》写鹍鸡发出急促的悲鸣，用来烘托秋深之景。所引诗句没有描写它的羽色。","traits":[],"id":254,"cite":"https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E4%B9%9D%E8%BE%AF","redraw":["据《楚辞》场景创作","https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E4%B9%9D%E8%BE%AF"]},
+  {"name":"陵鱼","pinyin":"Língyú","cat":"水族","scroll":"海内经","source":"海内北经（另一编次列海内东经）","orig":"陵鱼，人面手足，鱼身，在海中。","desc":"陵鱼生活在海里，人面，有手有足，身体为鱼形。毕沅《山海经新校正》将该段列入《海内北经》，也有传本归入《海内东经》。","traits":[["形貌","人面、手足、鱼身"],["版本","篇次存在传本差异"]],"id":255,"cite":"https://www.shidianguji.com/book/7497089201259675674/chapter/1l3792zam7h2q","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/lingyu/"]},
+  {"name":"肥牛","pinyin":"Féiniú","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一群在山麓水草之间活动的壮硕野牛。","traits":[],"id":256,"redraw":["依图鉴设定绘制"]},
+  {"name":"载日之乌","pinyin":"Zàirì zhī Wū","cat":"神兽","scroll":"大荒经","source":"大荒东经·汤谷扶桑","orig":"","desc":"《大荒东经》写汤谷扶木上有日往来，每一日都由乌承载。三足形象是日乌的另一传统，可见《论衡》。","traits":[],"id":257,"searchAlias":"三足乌","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 西汉马王堆帛画","https://commons.wikimedia.org/wiki/File:Mawangdui_silk_banner_from_tomb_no1.jpg"]},
+  {"name":"天鹿兽","pinyin":"Tiānlùshòu","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只披着云纹、在女几山出没的灵鹿。","traits":[],"id":258,"redraw":["依图鉴设定绘制"]},
+  {"name":"马腹","pinyin":"Mǎfù","cat":"凶兽","scroll":"中山经","source":"中山经·蔓渠之山","orig":"","desc":"蔓渠山的马腹人面虎身，声音像婴儿，会吃人。","traits":[],"id":259,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/mafu/"]},
+  {"name":"付付鸟","pinyin":"Yīnyīn","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在轩辕山夜里发出铃音的灵鸟。","traits":[],"id":260,"redraw":["依图鉴设定绘制"]},
+  {"name":"龙鱼","pinyin":"Lóngyú","cat":"水族","scroll":"海外经","source":"海外西经·龙鱼陵居","orig":"龙鱼陵居在其北，状如狸。一曰鰕。即有神圣乘此以行九野。","desc":"龙鱼居于高丘，形似狸，也有说法称它像鰕。经文说神圣之人能够乘它巡行九野。","traits":[],"id":261,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/longyu/"]},
+  {"name":"麖鹿","pinyin":"Jīnglù","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在休舆山五色石间走动的花鹿。“帝台之棋”是经文记载的山石。","traits":[],"id":262,"redraw":["依图鉴设定绘制"]},
+  {"name":"金乌","pinyin":"Jīnwū","cat":"神兽","scroll":"海外经","source":"海外东经·汤谷","orig":"","desc":"《海外东经》说扶桑上九日居下枝、一日居上枝。《大荒东经》另记羲和生十日及乌载日。《淮南子》保存了羿射日的另一叙事。","traits":[],"id":263,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 西汉马王堆帛画","https://commons.wikimedia.org/wiki/File:Mawangdui_silk_banner_from_tomb_no1.jpg"]},
+  {"name":"貘","pinyin":"Mò","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"尔雅·释兽（含注文）","orig":"","desc":"古书中的“貘”有不同解释。《尔雅·释兽》称貘为白豹，注家则举出似熊、黑白相间等特征。图鉴保留这个古兽名，现代物种对应仍有争议。","traits":[],"id":264,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E5%8D%81","redraw":["古图参考 · 明胡文焕《山海经图》所绘貘","https://chinamythica.com/zh/mo/"]},
+  {"name":"山膏","pinyin":"Shāngāo","cat":"凶兽","scroll":"中山经","source":"中山经·苦山","orig":"","desc":"苦山有山膏，身体像丹火一样红，善于骂人。它的形貌在一些传本中被释为似猪。","traits":[["栖地","中山经·苦山"]],"id":265,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"赤雉","pinyin":"Chìzhì","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在松林间奔跑的红羽长尾山鸡。","traits":[],"id":266,"redraw":["依图鉴设定绘制"]},
+  {"name":"赤鲤","pinyin":"Chìlǐ","cat":"水族","scroll":"古籍补遗","source":"列仙传·琴高","orig":"","desc":"《列仙传》记琴高入涿水后乘一条赤鲤浮出水面。《搜神记》也保存了这一故事。","traits":[],"id":267,"cite":"https://zh.wikisource.org/wiki/%E5%88%97%E4%BB%99%E5%82%B3#琴高","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%88%97%E4%BB%99%E5%82%B3#琴高"]},
+  {"name":"挥（图鉴形象）","pinyin":"","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只嗅觉敏锐、长尾如犬的山野异兽。","traits":[],"id":268,"redraw":["依图鉴设定绘制"]},
+  {"name":"泰室山神","pinyin":"Tàishì Shén","cat":"神兽","scroll":"中山经","source":"中山经·泰室之山","orig":"","desc":"泰室是中次七经所列三座冢山之一。同篇篇末合述苦山、少室、泰室一类山神，形貌是人面三首，并记有太牢和吉玉之祭。","traits":[],"id":269,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"猩猩","pinyin":"Xīngxīng (中山)","cat":"瑞兽灵兽","scroll":"海内经","source":"海内南经·泛林","orig":"狌狌知人名。其为兽如豕而人面，在舜葬西。","desc":"《海内南经》说狌狌在舜葬西，像猪而有人脸，能知道人的名字。南山经的白耳狌狌则以禺比拟。","traits":[["栖地","海内南经·泛林"]],"id":270,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xingxing/"]},
+  {"name":"梁渠","pinyin":"Liángqú","cat":"凶兽","scroll":"中山经","source":"中山经·历石之山","orig":"有兽焉，其状如狸，而白首虎爪，名曰梁渠，见则其国有大兵。","desc":"历石山的梁渠像狸，白头、虎爪。经文以它出现预示当地将有兵事。","traits":[["栖地","中山经·历石之山"],["预兆","见则其国有大兵"]],"id":271,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/liangqu/"]},
+  {"name":"青雔","pinyin":"Qīngchóu","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象一对常结伴飞行的青羽海鸟。","traits":[],"id":272,"redraw":["依图鉴设定绘制"]},
+  {"name":"鳙鳙鱼","pinyin":"Yōngyōngyú","cat":"水族","scroll":"东山经","source":"东山经·食水","orig":"","desc":"东山经首山的食水中有鳙鳙之鱼，身形像梨牛，发出的声音像猪叫。","traits":[],"id":273,"searchAlias":"鱅鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%9D%B1%E5%B1%B1%E7%B6%93"]},
+  {"name":"狖","pinyin":"Yù","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只潜伏于石林、夜里眼睛泛绿光的灵猫。","traits":[],"id":274,"redraw":["依图鉴设定绘制"]},
+  {"name":"缟羝山系山祭","pinyin":"Gǎodī Shānxì Shānjì","cat":"神兽","scroll":"中山经","source":"中山经·中次六经","orig":"岳在其中，以六月祭之，如诸岳之祠法，则天下安宁。","desc":"缟羝山系从平逢山至阳华山共十四山。经文称这一山系中有岳，以六月行诸岳之祭可得天下安宁。","traits":[],"id":275,"searchAlias":"白虎神将","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文场景绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"玄狐","pinyin":"Xuánhú","cat":"瑞兽灵兽","scroll":"海内经","source":"海内经·幽都之山","orig":"","desc":"幽都山的黑水附近，玄狐与玄鸟、玄蛇、玄豹、玄虎并列。经文还记玄狐有蓬松的尾巴。","traits":[["栖地","海内经·幽都之山"]],"id":276,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93"]},
+  {"name":"狙如","pinyin":"Jūrú","cat":"凶兽","scroll":"中山经","source":"中山经·倚帝之山","orig":"","desc":"倚帝山的狙如形似鼣鼠，白耳白嘴。它出现时，被视为国中将有兵事。","traits":[["栖地","中山经·倚帝之山"]],"id":277,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/juru/"]},
+  {"name":"灭蒙鸟","pinyin":"Mièméngniǎo","cat":"异鸟","scroll":"海外经","source":"海外西经·结匈国北","orig":"灭蒙鸟在结匈国北，为鸟青，赤尾。","desc":"结匈国北有灭蒙鸟，身体青色、尾羽赤色。","traits":[["栖地","海外西经·结匈国北"]],"id":278,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93"]},
+  {"name":"䱱鱼","pinyin":"Tíyú","cat":"水族","scroll":"北山经","source":"北山经·龙侯之山","orig":"","desc":"“䱱鱼”是《北山经》用作比拟的鱼名。龙侯山经文说决决水里的人鱼像䱱鱼，后人也因四足和婴声而联想到大鲵。","traits":[],"id":279,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93"]},
+  {"name":"䍶","pinyin":"Dòng","cat":"陆兽","scroll":"北山经","source":"北山经·泰戏之山","orig":"","desc":"泰戏山的䍶䍶形似羊，生有独角独眼，眼睛长在耳后。本条与图鉴另一幅䍶䍶图同据此段。","traits":[["栖地","北山经·泰戏之山"]],"id":280,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 鄧玉函《山海经图》","https://chinese-mythology.com/en/wiki/dong-dong/"]},
+  {"name":"彘身人面山神","pinyin":"Zhìshēn Rénmiàn Shānshén","cat":"神兽","scroll":"中山经","source":"中山经·中次七经","orig":"其十六神者，皆豕身而人面。","desc":"中次七经的苦山、少室、泰室皆为冢山，神形为人面三首。篇末说其余十六山神皆为彘身人面。","traits":[],"id":281,"searchAlias":"人面羊身神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"青狐","pinyin":"Qīnghú","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只淡青色灵狐，常隐在竹影与山雾中。","traits":[],"id":282,"redraw":["依图鉴设定绘制"]},
+  {"name":"蠪","pinyin":"Lóng (中山)","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条青鳞赤尾的林泽巨蛇。","traits":[],"id":283,"redraw":["依图鉴设定绘制"]},
+  {"name":"狂鸟","pinyin":"Kuángniǎo","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只伴着晨光在海上振翅的五彩鸟。","traits":[],"id":284,"redraw":["依图鉴设定绘制"]},
+  {"name":"岷山鼍","pinyin":"Mínshān Tuó","cat":"水族","scroll":"中山经","source":"中山经·岷山","orig":"其中多良龟，多鼍。","desc":"《中山经》记岷山江水中多良龟和鼍。鼍常被解释为古人所说的鳄类，扬子鳄是一个可能的现代参照。","traits":[],"id":285,"searchAlias":"鮀鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"闾","pinyin":"Lǘ","cat":"陆兽","scroll":"中山经","source":"中山经·女几之山","orig":"","desc":"女几山有闾，与麋、麖、麂并列。经文仅在物产中举名，未详述它的外形。","traits":[],"id":286,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文场景绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"三首神","pinyin":"Sānshǒu Shén","cat":"神兽","scroll":"中山经","source":"中山经·中次七经","orig":"","desc":"苦山、少室山、泰室山都列为中次七经的冢山。经文给这三山的神形写作人面三首。","traits":[],"id":287,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"天狸","pinyin":"Tiānlí","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只尾上有九道环纹、在夜里巡守屋舍的灵猫。","traits":[],"id":288,"redraw":["依图鉴设定绘制"]},
+  {"name":"狕","pinyin":"Yào","cat":"凶兽","scroll":"北山经","source":"北山经·堤山","orig":"","desc":"狕见于《北山经》堤山，形似豹，额上有花纹。","traits":[],"id":289,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E7%8B%95%EF%BC%88%E5%B1%B1%E6%B5%B7%E7%B6%93%EF%BC%89.jpg"]},
+  {"name":"毕方神鸟","pinyin":"Bìfāng (海外)","cat":"异鸟","scroll":"海外经","source":"海外南经·羽民国东","orig":"毕方鸟在其东，青水西，其为鸟一脚。","desc":"《海外南经》记毕方鸟位于青水以西，只有一只脚。另有一说，记它在二八神以东。《西山经》另记毕方形如鹤。","traits":[],"id":290,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》毕方图","https://chinamythica.com/zh/bifang/"]},
+  {"name":"丹鱼","pinyin":"Dānyú","cat":"水族","scroll":"古籍补遗","source":"抱朴子·金丹","orig":"","desc":"《抱朴子·金丹》记丹水的丹鱼于夏至前在夜间浮出，发出火一般的红光。书中还有以鱼血涂足可在水上行走的方术故事。","traits":[],"id":291,"cite":"https://ctext.org/text.pl?if=en&node=277889&show=parallel","redraw":["据经文绘制","https://ctext.org/text.pl?if=en&node=277889&show=parallel"]},
+  {"name":"麋","pinyin":"Mí","cat":"陆兽","scroll":"中山经","source":"中山经·荆山","orig":"","desc":"中山经荆山多闾、麋。经文这里仅把麋列在山中物产之中。","traits":[],"id":292,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"鸟身人面神","pinyin":"Niǎoshēn Rénmiàn","cat":"神兽","scroll":"中山经","source":"中山经·中次八经","orig":"凡荆山之首，自景山至琴鼓之山，凡二十三山，二千八百九十里。其神状皆鸟身而人面。","desc":"中次八经从景山到琴鼓山，共二十三山。篇末说这组山神都是鸟身人面的形貌。","traits":[],"id":293,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"白象","pinyin":"Báixiàng","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头洁白的象，取白象常见的祥瑞意象。","traits":[],"id":294,"redraw":["依图鉴设定绘制"]},
+  {"name":"狒狒","pinyin":"Fèifèi","cat":"凶兽","scroll":"海内经","source":"海内南经·枭阳国","orig":"枭阳国在北朐之西，其为人人面长唇，黑身有毛，反踵，见人笑亦笑，左手操管。","desc":"枭阳国的人长着长唇，身黑有毛，脚跟反向，遇见人发笑也跟着笑，左手持管。把枭阳解释为狒狒一类形象是一种旧说。","traits":[["形貌","人面长唇，黑身有毛，反踵"]],"id":295,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93"]},
+  {"name":"鵌","pinyin":"Yì","cat":"异鸟","scroll":"古籍补遗","source":"尔雅·释鸟","orig":"","desc":"《尔雅·释鸟》说鵌和鼵同穴。郭璞注把鵌解释为近似鵽的鸟。这个故事也常被用来解释《山海经》的鸟鼠同穴山名。","traits":[],"id":296,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85#釋鳥_第十七","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85#釋鳥_第十七"]},
+  {"name":"鯈鱼","pinyin":"Tiáoyú","cat":"水族","scroll":"古籍补遗","source":"庄子·秋水","orig":"","desc":"《庄子·秋水》中，庄子与惠子在濠梁上辩论鯈鱼是否快乐。《北山经》带山彭水另记形态奇异的儵鱼，名字相近，叙事各自独立。","traits":[],"id":297,"cite":"https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90/%E7%A7%8B%E6%B0%B4","redraw":["古画参考 · 南宋《濠梁秋水图》","https://img.dpm.org.cn/Uploads/File/2020/11/13/u5fae08116da4e.pdf#page=19"]},
+  {"name":"麂","pinyin":"Jǐ","cat":"陆兽","scroll":"中山经","source":"中山经·女几之山","orig":"","desc":"女几山的兽类名录中列有麂。后世常用麂来称一些体形较小的鹿科动物。","traits":[],"id":298,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"马身龙首神","pinyin":"Mǎshēn Lóngshǒu","cat":"神兽","scroll":"中山经","source":"中山经·中次九经","orig":"凡岷山之首，自女几山至于贾超之山，凡十六山，三千五百里。其神状皆马身而龙首。","desc":"岷山山系从女几山到贾超山，共十六座山，山神都是马身龙首。","traits":[],"id":299,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"平丘双尾兽","pinyin":"Píngqiū Shòu","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一匹长着两条尾巴的青马，借平丘的仙境意象构想而成。","traits":[],"id":300,"redraw":["依图鉴设定绘制"]},
+  {"name":"獝","pinyin":"Xù","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在幽谷里无声潜行的赤足异兽。","traits":[],"id":301,"redraw":["依图鉴设定绘制"]},
+  {"name":"鹢","pinyin":"Yì (水鸟)","cat":"异鸟","scroll":"古籍补遗","source":"春秋·僖公十六年","orig":"","desc":"《春秋》僖公十六年记六只鹢倒飞过宋都。《左传》解释为风所致。后世器物上的鹢首属于另一种用法。","traits":[],"id":302,"cite":"https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%83%96%E5%85%AC#僖公十六年","redraw":["据《春秋》《左传》场景绘制","https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%83%96%E5%85%AC#僖公十六年"]},
+  {"name":"玄龟","pinyin":"Xuánguī","cat":"水族","scroll":"南山经","source":"南山经·杻阳之山","orig":"","desc":"杻阳山怪水中有鸟首蛇尾的玄龟，名为旋龟，鸣声如劈木。经文称佩之不聋，与图鉴中的旋龟条出自同一处。","traits":[],"id":303,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》旋龟","https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%B1%B1%E7%B6%93-%E6%97%8B%E9%BE%9C.svg"]},
+  {"name":"罴","pinyin":"Pí","cat":"陆兽","scroll":"西山经","source":"西山经·嶓冢之山","orig":"","desc":"《西山经》嶓冢山的兽类名录中有犀、兕、熊和罴。古籍中的罴通常解释为一种似熊的兽。","traits":[],"id":304,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"彘身人首山神","pinyin":"Zhìshēn Rénshǒu Shānshén","cat":"神兽","scroll":"中山经","source":"中山经·中次十一经","orig":"其神状皆彘身人首。","desc":"中次十一经从翼望山到几山，共四十八座山。经文说诸山神都是猪身人首。","traits":[],"id":305,"searchAlias":"龙身鸟首神将","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"青马","pinyin":"Qīngmǎ","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一匹在平丘意象中奔驰的青马。","traits":[],"id":306,"redraw":["依图鉴设定绘制"]},
+  {"name":"赤蛇","pinyin":"Chìshé","cat":"凶兽","scroll":"大荒经","source":"大荒南经·南海之渚","orig":"","desc":"《大荒南经》记不廷胡余双耳挂青蛇，脚踏两条赤蛇。《海外东经》也在雨师妾国条中提到赤蛇。","traits":[],"id":307,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8D%97%E7%B6%93"]},
+  {"name":"鶄","pinyin":"Jīng","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种紫羽绿翼的水鸟，能潜入水中追鱼。","traits":[],"id":308,"redraw":["依图鉴设定绘制"]},
+  {"name":"三足龟","pinyin":"Sānzúguī","cat":"水族","scroll":"中山经","source":"中山经·大𩇵之山","orig":"","desc":"《中山经》中，大𩇵山的狂水里有三足龟。古人认为食之可免大病、消肿。山名在不同版本有异写。","traits":[],"id":309,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"玃","pinyin":"Jué","cat":"陆兽","scroll":"古籍补遗","source":"搜神记·貜猿","orig":"","desc":"《搜神记》记蜀中西南高山有似猴之物，高七尺，能学人走路。它又叫猳国、马化、貜猨。","traits":[],"id":310,"cite":"https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E7%A6%BD%E8%9F%B2%E5%85%B8/%E7%AC%AC087%E5%8D%B7","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jue/"]},
+  {"name":"赤龙","pinyin":"Chìlóng","cat":"神兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象一条赤龙随洞庭湖的雨云出没，为湖山增添神话色彩。","traits":[],"id":311,"redraw":["依图鉴设定绘制"]},
+  {"name":"视肉","pinyin":"Shìròu","cat":"瑞兽灵兽","scroll":"海外经","source":"海外南经·狄山","orig":"爰有熊、罴、文虎、蜼、豹、离朱、视肉。","desc":"《海外南经》在狄山名物中列有视肉。郭璞注说它形如牛肝，有两眼，可以取食而又生长如初。","traits":[],"id":312,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["据郭璞注绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93"]},
+  {"name":"玄蛇","pinyin":"Xuánshé","cat":"凶兽","scroll":"海内经","source":"海内经·幽都之山","orig":"","desc":"《海内经》记幽都山有玄蛇，与玄鸟、玄豹、玄虎和玄狐并列。有关段落没有描述玄蛇的习性。","traits":[["栖地","海内经·幽都之山"]],"id":313,"searchAlias":"黑蛇","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93"]},
+  {"name":"鷜","pinyin":"Lù","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种头顶垂着雪白细羽的水泽灵禽。","traits":[],"id":314,"redraw":["依图鉴设定绘制"]},
+  {"name":"三足鳖","pinyin":"Sānzúbiē","cat":"水族","scroll":"中山经","source":"中山经·从山","orig":"","desc":"从山的从水中有三足鳖，尾巴分叉。经文说食之可以免蛊疾。《尔雅·释鱼》把三足的鳖叫作“能”。","traits":[],"id":315,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"犀渠","pinyin":"Xīqú","cat":"陆兽","scroll":"中山经","source":"中山经·厘山","orig":"有兽焉，其状如牛，苍身，其音如婴儿，是食人，其名曰犀渠。","desc":"厘山的犀渠形似牛，苍色，叫声像婴儿，会吃人。","traits":[["鸣声","其音如婴儿"]],"id":316,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xiqu/"]},
+  {"name":"大玄之山神","pinyin":"Dàxuán Shén","cat":"神兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象一位守护大玄山和幽都出入口的黑衣山神。“大玄之山”是《海内经》所载地名。","traits":[],"id":317,"redraw":["依图鉴设定绘制"]},
+  {"name":"诸夭之野凤鸟","pinyin":"Zhūyāo Fèng","cat":"瑞兽灵兽","scroll":"海外经","source":"海外西经·诸夭之野","orig":"诸夭之野，鸾鸟自歌，凤鸟自舞；凤皇卵，民食之；甘露，民饮之，所欲自从也。百兽相与群居。","desc":"诸夭之野有自歌的鸾鸟和自舞的凤鸟。当地人食凤皇卵、饮甘露，百兽群居。","traits":[["栖地","海外西经·诸夭之野"]],"id":318,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93"]},
+  {"name":"铸鼎所载山怪","pinyin":"Zhùdǐng Shān Guài","cat":"凶兽","scroll":"古籍补遗","source":"左传·宣公三年","orig":"","desc":"《左传》宣公三年记古人铸鼎绘制百物，使人辨认神怪，又提到螭魅罔两。这里的“夔魑”是图鉴对山川精怪的合称。","traits":[],"id":319,"searchAlias":"夔魑","cite":"https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%AE%A3%E5%85%AC#宣公三年","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%AE%A3%E5%85%AC#宣公三年"]},
+  {"name":"鴢","pinyin":"Yǎo","cat":"异鸟","scroll":"中山经","source":"中山经·青要之山","orig":"有鸟焉，名曰鴢，其状如凫，青身而朱目赤尾，食之宜子。","desc":"青要山畛水有鴢，形似凫，青身、红眼、赤尾。经文说食之宜子。","traits":[["栖地","青要之山"],["效用","食之宜子"]],"id":320,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"文贝","pinyin":"Wénbèi","cat":"水族","scroll":"大荒经","source":"大荒南经·赤水之东","orig":"","desc":"《大荒南经》在赤水东面的苍梧之野列到文贝。文贝可理解为带有纹样的贝。","traits":[],"id":321,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/wenbei/"]},
+  {"name":"豖","pinyin":"Chù","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头藏身于豪山岩穴的赤褐色野猪。","traits":[],"id":322,"redraw":["依图鉴设定绘制"]},
+  {"name":"祝融","pinyin":"Zhùróng","cat":"神兽","scroll":"海外经","source":"海外南经·南方祝融","orig":"南方祝融，兽身人面，乘两龙。","desc":"《海外南经》记南方祝融兽身人面，乘两条龙。火神的身份还可结合《礼记·月令》等古籍理解。","traits":[],"id":323,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["古图参考 · 明蒋应镐《山海经图绘全像》","https://chinamythica.com/zh/zhurong/"]},
+  {"name":"诸夭白虎","pinyin":"Zhūyāo Báihǔ","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"借诸夭之野百兽群居的景象，想象一只与群兽和平相处的白虎。","traits":[],"id":324,"redraw":["依图鉴设定绘制"]},
+  {"name":"相柳","pinyin":"Xiāngliǔ","cat":"凶兽","scroll":"海外经","source":"海外北经·昆仑之北","orig":"","desc":"共工之臣相柳有九首、人面、青色蛇身，食于九山，所抵之处成了泽溪。禹杀相柳后，其血腥而不能种谷。后来的地面处置和众帝之台也见于经文。","traits":[],"id":325,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xiangliu/"]},
+  {"name":"鬿","pinyin":"Gū","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只羽色灰褐、常在月夜山林鸣叫的鸟。","traits":[],"id":326,"redraw":["依图鉴设定绘制"]},
+  {"name":"黄贝","pinyin":"Huángbèi","cat":"水族","scroll":"西山经","source":"西山经·蒙水","orig":"蒙水出焉，南流注于洋水，其中多黄贝。","desc":"邽山的濛水里多黄贝，同段也记载了有鸟翼的蠃鱼。","traits":[],"id":327,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"狸","pinyin":"Shū","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只擅长在林下疾行的长尾花狸。","traits":[],"id":328,"redraw":["依图鉴设定绘制"]},
+  {"name":"句芒","pinyin":"Gōumáng","cat":"神兽","scroll":"海外经","source":"海外东经·东方句芒","orig":"","desc":"《海外东经》记东方句芒为鸟身人面，乘两条龙。《礼记·月令》则把句芒与春天相配。","traits":[],"id":329,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 山海经句芒古图","https://commons.wikimedia.org/wiki/File:Goumang.jpg"]},
+  {"name":"白民神狐","pinyin":"Báimín Hú","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在白民国意象中与乘黄相伴的白狐。","traits":[],"id":330,"redraw":["依图鉴设定绘制"]},
+  {"name":"双头虎","pinyin":"Shuāngtóuhǔ","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头有两颗虎头的海外巨兽。","traits":[],"id":331,"redraw":["依图鉴设定绘制"]},
+  {"name":"小华山赤鷩","pinyin":"Xiǎohuáshān Chìbì","cat":"异鸟","scroll":"西山经","source":"西山经·小华之山","orig":"","desc":"小华山的赤鷩见于《西山经》，古人认为它能御火。本条与图鉴的“赤鷩”同据此段。","traits":[],"id":332,"searchAlias":"鷩","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"巨蟹","pinyin":"Jùxiè","cat":"水族","scroll":"海内经","source":"海内北经（另一编次列海内东经）","orig":"大蟹在海中。","desc":"《山海经》有海中大蟹的记载，郭璞注推想它是千里之蟹。此段在部分传本列为《海内北经》，也有传本列入《海内东经》。","traits":[["版本","篇次存在传本差异"]],"id":333,"cite":"https://www.shidianguji.com/book/7497089201259675674/chapter/1l3792zam7h2q","redraw":["据经文绘制","https://www.shidianguji.com/book/7497089201259675674/chapter/1l3792zam7h2q"]},
+  {"name":"獐","pinyin":"Lì","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头在阳山溪谷间穿行的无角小獐。","traits":[],"id":334,"redraw":["依图鉴设定绘制"]},
+  {"name":"奢比尸","pinyin":"Shēbǐshī","cat":"神兽","scroll":"海外经","source":"海外东经·大人国北","orig":"","desc":"奢比之尸兽身人面，大耳，耳上挂着两条青蛇。经文另有称其为肝榆之尸、位于大人国以北的说法。","traits":[["别名","肝榆之尸"],["居所","海外东经·大人国北"]],"id":335,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/shebishi/"]},
+  {"name":"青丘狐王","pinyin":"Qīngqiū Húwáng","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"以《海外东经》青丘国的四足九尾狐为灵感，想象群狐中有一位狐王。","traits":[],"id":336,"redraw":["依图鉴设定绘制"]},
+  {"name":"黑齿国赤青蛇","pinyin":"Hēichǐguó Chìqīngshé","cat":"凶兽","scroll":"海外经","source":"海外东经·黑齿国","orig":"一赤一青，在其旁。","desc":"《海外东经》黑齿国一段写到两条蛇，一赤一青。传本还保留了黑齿国人使蛇的另一种说法。","traits":[["栖地","海外东经·黑齿国"]],"id":337,"searchAlias":"两头蛇","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93"]},
+  {"name":"鸰䳩","pinyin":"Língyāo","cat":"异鸟","scroll":"中山经","source":"中山经·廆山","orig":"","desc":"廆山雚谷的鸰䳩形似山鸡而尾长，身赤如火，喙青，叫声如在自呼。经文说服之不眯。","traits":[],"id":338,"searchAlias":"鷔","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"陵鱼王","pinyin":"Língyúwáng","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"以古籍的人面鱼身陵鱼为灵感，想象海中有一只更大的陵鱼统领鱼群。","traits":[],"id":339,"redraw":["依图鉴设定绘制"]},
+  {"name":"玄豹","pinyin":"Xuánbào","cat":"陆兽","scroll":"海内经","source":"海内经·幽都之山","orig":"","desc":"幽都山有玄豹，与玄鸟、玄蛇、玄虎及玄狐一同列在黑水附近的名物中。","traits":[["栖地","海内经·幽都之山"]],"id":340,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93"]},
+  {"name":"刑天","pinyin":"Xíngtiān","cat":"神兽","scroll":"海外经","source":"海外西经·常羊之山","orig":"","desc":"刑天与帝争神，被斩首，头葬在常羊山。他以双乳作眼，肚脐为口，仍执盾斧起舞。陶渊明的咏诗后来也写到他。","traits":[["栖地","海外西经·常羊之山"]],"id":341,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/xingtian/"]},
+  {"name":"君子国文虎","pinyin":"Jūnzǐguó Wénhǔ","cat":"瑞兽灵兽","scroll":"海外经","source":"海外东经·君子国","orig":"","desc":"《海外东经》写君子国人戴冠着衣、佩剑，好让而不争，身旁有两只文虎。","traits":[],"id":342,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Borders_-_pic020_-_%E5%90%9B%E5%AD%90%E5%9C%8B.svg"]},
+  {"name":"窫窳","pinyin":"Yàyǔ","cat":"凶兽","scroll":"海内经","source":"海内南经·弱水","orig":"","desc":"《海内南经》记窫窳住在弱水，形如䝙而生龙头，会吃人。同名异兽在其他篇章中有不同形态。","traits":[["栖地","海内南经·弱水"]],"id":343,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/yayu/"]},
+  {"name":"鴮鸼","pinyin":"Wūzhōu","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在山间石崖行走的青色山鸡状鸟。","traits":[],"id":344,"redraw":["依图鉴设定绘制"]},
+  {"name":"诸鱼","pinyin":"Zhūyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一群在诸毗水的想象场景中溯游的冷水鱼。","traits":[],"id":345,"redraw":["依图鉴设定绘制"]},
+  {"name":"玄虎","pinyin":"Xuánhǔ","cat":"陆兽","scroll":"海内经","source":"海内经·幽都之山","orig":"","desc":"《海内经》在幽都山的诸多玄色动物中点名玄虎。","traits":[["栖地","海内经·幽都之山"]],"id":346,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93"]},
+  {"name":"夸父","pinyin":"Kuāfù","cat":"神兽","scroll":"海外经","source":"海外北经·大泽","orig":"夸父与日逐走，入日。渴，欲得饮，饮于河、渭，河、渭不足，北饮大泽。未至，道渴而死。弃其杖，化为邓林。","desc":"《海外北经》写夸父逐日，饮河、渭而不足，往大泽途中渴死，所弃手杖化为邓林。《大荒北经》另记他耳挂黄蛇、手执黄蛇。","traits":[],"id":347,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/kuafu/"]},
+  {"name":"文虎双侍","pinyin":"Wénhǔ Shuāngshì","cat":"瑞兽灵兽","scroll":"海外经","source":"海外东经·君子国","orig":"","desc":"君子国人使两只文虎随在身旁。薰华草朝生夕死，也是同段列出的事物。","traits":[["栖地","海外东经·君子国"],["伴生","薰华草（朝生夕死）"]],"id":348,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://commons.wikimedia.org/wiki/File:Imperial_Encyclopaedia_-_Borders_-_pic020_-_%E5%90%9B%E5%AD%90%E5%9C%8B.svg"]},
+  {"name":"贰负之臣危","pinyin":"Wēi","cat":"凶兽","scroll":"海内经","source":"海内西经·疏属之山","orig":"贰负之臣曰危，危与贰负杀窫窳。帝乃梏之疏属之山，桎其右足，反缚两手与发，系之山上木。","desc":"危和贰负合谋杀窫窳。天帝给危的右足上了桎，将他反绑后系在疏属山的树上。汉宣帝时发现反缚人形的故事见于郭璞注。","traits":[["栖地","海内西经·疏属之山"]],"id":349,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93","redraw":["古图参考 · 清吴任臣《山海经广注》","https://upload.wikimedia.org/wikipedia/commons/4/4b/NLC403-312001066458-4360_%E5%B1%B1%E6%B5%B7%E7%B6%93%E5%BB%A3%E6%B3%A8_%E5%8D%B7%E4%BA%8C.pdf#page=10"]},
+  {"name":"䳅鵌","pinyin":"Zhǐtú","cat":"异鸟","scroll":"中山经","source":"中山经·丑阳之山","orig":"","desc":"丑阳山的䳅鵌形似乌鸦、红脚，古人认为它可以防火。","traits":[],"id":350,"searchAlias":"鸪鬿","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"𩣡马","pinyin":"Bó mǎ","cat":"水族","scroll":"北山经","source":"北山经·敦头之山","orig":"其中多𩣡马，牛尾而白身，一角，其音如呼。","desc":"敦头山的旄水中有𩣡马，白身、牛尾、独角，叫声像人呼唤。","traits":[["鸣声","其音如呼"]],"id":351,"searchAlias":"鳋马","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8C%97%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%F0%A9%A3%A1%E9%A6%AC.jpg"]},
+  {"name":"麏","pinyin":"Jūn","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在山溪与灌木间跳跃的无角小鹿。","traits":[],"id":352,"redraw":["依图鉴设定绘制"]},
+  {"name":"离朱","pinyin":"Lízhū","cat":"神兽","scroll":"海外经","source":"海外南经·狄山","orig":"","desc":"传说狄山是帝尧和帝喾的葬地。经文在此列到离朱。古注另有以目力著名的离朱，其身份与这里的名物可分开阅读。","traits":[["栖地","海外南经·狄山"]],"id":353,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["据古注情境绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93"]},
+  {"name":"苍梧白象","pinyin":"Cāngwú Xiàng","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"以舜葬苍梧的传说为背景，想象白象用长鼻为舜陵耕地除草。","traits":[],"id":354,"redraw":["依图鉴设定绘制"]},
+  {"name":"大蜂","pinyin":"Dàfēng (海内)","cat":"凶兽","scroll":"海内经","source":"海内北经·昆仑东","orig":"大蜂，其状如螽；朱蛾，其状如蛾。","desc":"《海内北经》把大蜂的形状比作螽，并在同段列到形似蛾的朱蛾。","traits":[["栖地","海内北经"]],"id":355,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93"]},
+  {"name":"鶬","pinyin":"Cāng","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只苍灰色、长颈的水鸟，随季节往来南北。","traits":[],"id":356,"redraw":["依图鉴设定绘制"]},
+  {"name":"蛟","pinyin":"Jiāo","cat":"水族","scroll":"中山经","source":"中山经·翼望之山","orig":"","desc":"翼望山贶水中多蛟。经文此处只列蛟为水中物类，未展开其足数、体长等细部。","traits":[],"id":357,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/jiaolong/"]},
+  {"name":"麇","pinyin":"Qún","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一群在东坡溪谷间出没的温驯山獐。","traits":[],"id":358,"redraw":["依图鉴设定绘制"]},
+  {"name":"赤水女子献","pinyin":"Chìshuǐ Shén","cat":"神兽","scroll":"大荒经","source":"大荒北经·系昆之山","orig":"","desc":"《大荒北经》写黄帝命天女魃止住风雨，战争结束后魃无法回到天上，所居不雨，被安置在赤水以北。同篇还记赤水女子献，二者常被并考。","traits":[],"id":359,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93"]},
+  {"name":"昆仑凤凰","pinyin":"Kūnlún Fèng","cat":"瑞兽灵兽","scroll":"海内经","source":"海内西经·昆仑墟","orig":"开明西有凤皇、鸾鸟，皆戴蛇践蛇，膺有赤蛇。","desc":"《海内西经》写开明兽以西有凤皇和鸾鸟，戴蛇、践蛇，胸前有赤蛇。相关经文没有说明头上蛇的颜色。","traits":[["居所","海内西经·昆仑墟"]],"id":360,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93"]},
+  {"name":"蟜","pinyin":"Jiǎo (海内)","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象一头伏在蛇巫山旁、守卫古坛的山兽。","traits":[],"id":361,"redraw":["依图鉴设定绘制"]},
+  {"name":"付鷮","pinyin":"Chāngjiāo","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在鹿蹄山林间出没的长尾灵禽，羽色绚烂。","traits":[],"id":362,"redraw":["依图鉴设定绘制"]},
+  {"name":"䲄鱼","pinyin":"Téngyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象视山天井旁有青鳞小鱼，缺水时潜伏泥中。天井是经文所载地名。","traits":[],"id":363,"redraw":["依图鉴设定绘制"]},
+  {"name":"䴦","pinyin":"Páo","cat":"陆兽","scroll":"中山经","source":"中山经·扶猪之山","orig":"","desc":"扶猪山的䴦形似貉，生着一双人眼。","traits":[],"id":364,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"雨师妾国珥蛇","pinyin":"Yǔshīqièguó Ěrshé","cat":"神兽","scroll":"海外经","source":"海外东经·雨师妾","orig":"两手各操一蛇，左耳有青蛇，右耳有赤蛇。","desc":"雨师妾国的人两手各执一条蛇，左耳挂青蛇，右耳挂赤蛇。经文把人的肤色写作黑色，并未规定手中蛇的颜色。","traits":[],"id":365,"searchAlias":"雨师妾黑蛇","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 明胡文焕《山海经图》","https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93-%E9%9B%A8%E5%B8%AB%E5%A6%BE%E5%9C%8B.svg"]},
+  {"name":"蛩蛩","pinyin":"Qióngqióng","cat":"瑞兽灵兽","scroll":"海外经","source":"海外北经·北海内","orig":"有素兽焉，状如马，名曰蛩蛩。","desc":"北海内有一种颜色白、形似马的兽，名叫蛩蛩。《尔雅》另有邛邛距虚与蹷相互帮助的故事。","traits":[],"id":366,"searchAlias":"蟨蟨","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93"]},
+  {"name":"封豕","pinyin":"Fēngshǐ","cat":"凶兽","scroll":"古籍补遗","source":"淮南子·本经训","orig":"","desc":"《淮南子·本经训》把封豨列为羿除去的祸害。《左传》有“封豕长蛇”的说法，用来比喻贪婪凶暴。","traits":[],"id":367,"cite":"https://zh.wikisource.org/wiki/%E6%B7%AE%E5%8D%97%E5%AD%90/%E6%9C%AC%E7%B6%93%E8%A8%93","redraw":["据古籍绘制","https://zh.wikisource.org/wiki/%E6%B7%AE%E5%8D%97%E5%AD%90/%E6%9C%AC%E7%B6%93%E8%A8%93"]},
+  {"name":"尚","pinyin":"Chǎng","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在丹崖间飞翔的赤羽小鸟，鸣声在岩壁之间回响。","traits":[],"id":368,"redraw":["依图鉴设定绘制"]},
+  {"name":"荆山鲛鱼","pinyin":"Jīngshān Jiāoyú","cat":"水族","scroll":"中山经","source":"中山经·荆山漳水","orig":"","desc":"《中山经》写荆山的漳水多黄金和鲛鱼。这里的鲛鱼是古籍名称，不能仅凭名字确定它对应何种今鱼。","traits":[["栖地","荆山漳水"]],"id":369,"searchAlias":"鮰鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"白熊","pinyin":"Báixióng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头居住在雪岭中的白色大熊，长毛如厚裘。","traits":[],"id":370,"redraw":["依图鉴设定绘制"]},
+  {"name":"服常树三头人","pinyin":"Sāntóu Shén","cat":"神兽","scroll":"海内经","source":"海内西经·昆仑墟","orig":"服常树，其上有三头人，伺琅玕树。","desc":"开明兽一带有服常树，树上有三头人，负责守望琅玕树。","traits":[["居所","海内西经·昆仑墟"]],"id":371,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E8%A5%BF%E7%B6%93"]},
+  {"name":"邛邛距虚","pinyin":"Qióngqióng Jùxū","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"尔雅·释地","orig":"","desc":"《尔雅·释地》说蹷替邛邛距虚寻找甘草，遇险便由邛邛距虚背走。《海外北经》另列一种像马的白兽蛩蛩，可互相参照。","traits":[],"id":372,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83"]},
+  {"name":"狂兽","pinyin":"Kuángshòu","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一头在赤水以西的想象荒原奔驰的红眼猛兽。","traits":[],"id":373,"redraw":["依图鉴设定绘制"]},
+  {"name":"鴖","pinyin":"Mǐn","cat":"异鸟","scroll":"西山经","source":"西山经·符禺之山","orig":"","desc":"符禺山的鴖形似翠鸟，却长着红嘴，古人视为可以御火。本条与图鉴另一幅鴖图同据此段。","traits":[["效用","可以御火"]],"id":374,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93"]},
+  {"name":"鯩鱼","pinyin":"Lúnyú","cat":"水族","scroll":"中山经","source":"中山经·半石之山","orig":"其中多鯩鱼，黑文，其状如鲋，食者不睡。","desc":"半石山的来需水有鯩鱼，形似鲋鱼，身有黑纹。经文说食之可以使人不睡。","traits":[],"id":375,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E4%B8%AD%E5%B1%B1%E7%B6%93"]},
+  {"name":"苍狼","pinyin":"Cāngláng","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一群在北方荒原结伴捕猎的青灰色狼。","traits":[],"id":376,"redraw":["依图鉴设定绘制"]},
+  {"name":"雷神","pinyin":"Léishén","cat":"神兽","scroll":"海内经","source":"海内东经·雷泽","orig":"雷泽中有雷神，龙身而人头，鼓其腹。在吴西。","desc":"雷泽有雷神，龙身人首，以拍击腹部为特征，位置在吴地以西。华胥履雷泽巨人脚迹而孕是另一传说。","traits":[["居所","海内东经·雷泽"]],"id":377,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 清吴任臣《山海经广注》","https://upload.wikimedia.org/wikipedia/commons/4/4b/NLC403-312001066458-4360_%E5%B1%B1%E6%B5%B7%E7%B6%93%E5%BB%A3%E6%B3%A8_%E5%8D%B7%E4%BA%8C.pdf#page=10"]},
+  {"name":"蹷","pinyin":"Jué","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"尔雅·释地","orig":"","desc":"《尔雅·释地》说蹷为邛邛距虚咬取甘草，遇险由后者背走。《吕氏春秋·不广》又用鼠前兔后来形容蹷。","traits":[],"id":378,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85%E8%A8%BB%E7%96%8F%20%28%E9%98%AE%E5%85%83%E6%A0%A1%E5%88%BB%E6%9C%AC%29/%E5%8D%B7%E4%B8%83"]},
+  {"name":"三危獓因","pinyin":"Sānwēi Áoyīn","cat":"凶兽","scroll":"西山经","source":"西山经·三危之山","orig":"","desc":"獓狠可参照三危山的獓因。经文记那里的兽白身如牛，有四角，披蓑衣般的长毛，会吃人。","traits":[],"id":379,"searchAlias":"獓狠","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E8%A5%BF%E5%B1%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》獓图","https://upload.wikimedia.org/wikipedia/commons/4/4c/NLC892-411999021002-93123_%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90_%E7%AC%AC3519%E5%86%8A.pdf#page=38"]},
+  {"name":"䲷","pinyin":"Jī","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在宜苏山水边清啼的白尾鸟。","traits":[],"id":380,"redraw":["依图鉴设定绘制"]},
+  {"name":"鮈鱼","pinyin":"Jūyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一群在伊水的想象场景中如银梭般穿游的小鱼。","traits":[],"id":381,"redraw":["依图鉴设定绘制"]},
+  {"name":"赤狐","pinyin":"Chìhú","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只耳尖、尾有白色的红狐，常在暮色里穿行于山林。","traits":[],"id":382,"redraw":["依图鉴设定绘制"]},
+  {"name":"冰夷","pinyin":"Bīngyí","cat":"神兽","scroll":"海内经","source":"海内北经·从极之渊","orig":"从极之渊深三百仞，维冰夷恒都焉。冰夷人面，乘两龙。","desc":"冰夷常居深三百仞的从极之渊，人面，乘两条龙。郭璞注将冰夷与河伯冯夷相联系。","traits":[["居所","海内北经·从极之渊"]],"id":383,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8C%97%E7%B6%93"]},
+  {"name":"建木神猿","pinyin":"Jiànmù Yuán","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"以建木连接天地的传说为背景，想象一只灵猿守在枝间。守树猿是图鉴的创作设定。","traits":[],"id":384,"redraw":["依图鉴设定绘制"]},
+  {"name":"相繇","pinyin":"Xiāngyóu","cat":"凶兽","scroll":"大荒经","source":"大荒北经·共工之臣","orig":"","desc":"共工之臣相繇九首蛇身，身躯盘绕，食于九土。它所到之处化为苦泽。禹杀它后，其血腥臭，土地不能种谷。禹治其地使之成池，群帝后来筑台。","traits":[],"id":385,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》相柳神图","https://chinamythica.com/zh/xiangliu/"]},
+  {"name":"鸀","pinyin":"Zhú","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一种栖在昆吾山意象中的翠绿色奇禽。","traits":[],"id":386,"redraw":["依图鉴设定绘制"]},
+  {"name":"白蛇","pinyin":"Báishé","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条会化成人形的白蛇，取意于后世民间志怪。","traits":[],"id":387,"redraw":["依图鉴设定绘制"]},
+  {"name":"云豹","pinyin":"Yúnbào","cat":"陆兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只善于攀树、身披云形暗斑的灵豹。","traits":[],"id":388,"redraw":["依图鉴设定绘制"]},
+  {"name":"息壤神龟","pinyin":"Xīrǎng Guī","cat":"神兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"根据鲧禹治水和息壤传说设想的一只大龟，在图鉴故事里为大禹驮运息壤。","traits":[],"id":389,"redraw":["依图鉴设定绘制"]},
+  {"name":"都广鸾凤","pinyin":"Dūguǎng Luánfèng","cat":"瑞兽灵兽","scroll":"海内经","source":"海内经·都广之野","orig":"","desc":"都广之野在西南黑水之间，百谷自生。经文写鸾鸟自己歌唱、凤鸟自己起舞，各种兽类成群共处。","traits":[["栖地","海内经·都广之野"]],"id":390,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E7%B6%93"]},
+  {"name":"四翼蜚蛭","pinyin":"Sìyì Fēizhì","cat":"凶兽","scroll":"大荒经","source":"大荒北经·肃慎国附近","orig":"有蜚蛭，四翼。","desc":"《大荒北经》在不咸山和肃慎国之后记有四翼蜚蛭，没有记载它的颜色或生活水域。","traits":[],"id":391,"searchAlias":"蜚蛭兽","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93"]},
+  {"name":"鸮","pinyin":"Fēi","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只以夜行鸮类为原型描绘的猛禽。","traits":[],"id":392,"redraw":["依图鉴设定绘制"]},
+  {"name":"青蛇","pinyin":"Qīngshé","cat":"水族","scroll":"海外经","source":"海外东经·神人珥蛇","orig":"","desc":"《海外北经》的禺彊、海外东经的奢比之尸都以青蛇挂耳。禺彊脚下也有青蛇，《大荒北经》则写夸父佩持黄蛇。","traits":[],"id":393,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E6%9D%B1%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/qingshe/"]},
+  {"name":"北海青兽","pinyin":"Běihǎi Qīngshòu","cat":"陆兽","scroll":"海外经","source":"海外北经·北海内","orig":"","desc":"《海外北经》记北海内有一种青色的兽，形似虎，名为罗罗。本条与图鉴的“罗罗”同据此段。","traits":[],"id":394,"searchAlias":"青兽","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93"]},
+  {"name":"折丹","pinyin":"Zhé Dān","cat":"神兽","scroll":"大荒经","source":"大荒东经·东极","orig":"","desc":"折丹是《大荒东经》记在东极的神，与东方来风有关。经文称东方曰折，来风曰俊，并说它在东极使风出入。","traits":[["居所","大荒东经·东极"]],"id":395,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["据经文场景创作","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93"]},
+  {"name":"九尾白狐","pinyin":"Jiǔwěi Báihú","cat":"瑞兽灵兽","scroll":"古籍补遗","source":"吴越春秋·越王无余外传","orig":"乃有白狐九尾造于禹。","desc":"《吴越春秋》记大禹途经涂山时见到九尾白狐，视为将成婚的吉兆，后来娶涂山氏女娇。涂山歌也唱到白狐和它的九尾。","traits":[["形貌","白狐九尾"],["地点","涂山"]],"id":396,"cite":"https://ctext.org/text.pl?if=en&node=47909&show=parallel","redraw":["据经文绘制","https://ctext.org/text.pl?if=en&node=47909&show=parallel"]},
+  {"name":"怪蛇","pinyin":"Guàishé","cat":"凶兽","scroll":"南山经","source":"南山经·即翼之山","orig":"","desc":"《南山经》记即翼山一带有怪蛇，山名也写作猿翼。经文只列怪蛇为当地名物。","traits":[["栖地","即翼之山"]],"id":397,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"䳤","pinyin":"Mào","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象有灵雀栖在高前山寒泉旁。寒泉被经文称为帝台之浆。","traits":[],"id":398,"redraw":["依图鉴设定绘制"]},
+  {"name":"黄蛇","pinyin":"Huángshé","cat":"水族","scroll":"大荒经","source":"大荒北经·成都载天","orig":"","desc":"《大荒北经》记夸父耳挂黄蛇、手持黄蛇。《大荒东经》又写东海海神禺虢耳挂两条黄蛇、脚踏两条黄蛇。","traits":[],"id":399,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8C%97%E7%B6%93"]},
+  {"name":"文虎","pinyin":"Wénhǔ","cat":"陆兽","scroll":"海外经","source":"海外南经·狄山","orig":"","desc":"狄山是帝尧和帝喾的葬地。经文把文虎与熊、罴、蜼、豹等并列，“文”可理解为有花纹。","traits":[["栖地","海外南经·狄山"]],"id":400,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93"]},
+  {"name":"东极折丹","pinyin":"Dōngjí Zhédān","cat":"神兽","scroll":"大荒经","source":"大荒东经·鞠陵于天","orig":"","desc":"《大荒东经》记鞠陵于天等山为日月所出之地，随后写折丹在东极使风出入。本条可与“折丹”互参。","traits":[],"id":401,"searchAlias":"鞠陵于天风神","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"五采之鸟","pinyin":"Wǔcǎi Zhīniǎo","cat":"瑞兽灵兽","scroll":"大荒经","source":"大荒东经·玄丹之山","orig":"有五采之鸟，相乡弃沙。惟帝俊下友。帝下两坛，采鸟是司。","desc":"玄丹山一带的五彩鸟被说成是帝俊在下界的朋友，并负责掌管帝俊的两座坛。经文没有把鸟的只数限定为两只。","traits":[],"id":402,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"蝮虫","pinyin":"Fùchóng","cat":"凶兽","scroll":"南山经","source":"南山经·即翼之山","orig":"","desc":"即翼山等处有蝮虫。郭璞注描写其有彩带般的花纹、鼻部如有针，并称大的有百余斤。那些是古代注家记录的形貌。","traits":[],"id":403,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%8D%97%E5%B1%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"鵁","pinyin":"Jiāo","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在甘枣山溪石间伺鱼虾的长脚鸟。","traits":[],"id":404,"redraw":["依图鉴设定绘制"]},
+  {"name":"女戚所持之鱼","pinyin":"Nǚqī Suǒ Chí zhī Yú","cat":"水族","scroll":"海外经","source":"海外西经·女祭女戚","orig":"戚操鱼觛，祭操俎。","desc":"海外西经记女祭与女戚居于两水之间，女戚手持鱼类，女祭手持祭用的俎。女戚所持之物在传本中有异字。","traits":[],"id":405,"searchAlias":"女祭神鱼","cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E8%A5%BF%E7%B6%93"]},
+  {"name":"蜼","pinyin":"Wěi","cat":"陆兽","scroll":"海外经","source":"海外南经·狄山","orig":"","desc":"狄山的名物之一是蜼。郭璞用一种似猕猴的兽解释它，并说它尾巴分岔，遇雨时会用尾巴堵住朝上的鼻孔。","traits":[],"id":406,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93","redraw":["据经文绘制","https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8D%97%E7%B6%93"]},
+  {"name":"禺虢","pinyin":"Yúhào","cat":"神兽","scroll":"大荒经","source":"大荒东经·东海之渚","orig":"","desc":"禺虢是黄帝之子、禺京之父，居东海，是海神。他人面鸟身，双耳佩黄蛇，脚踩黄蛇。名字另有禺䝞等写法。","traits":[["世系","黄帝之子，禺京之父"]],"id":407,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E6%9D%B1%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"不死树神鸟","pinyin":"Bùsǐ Niǎo","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"想象一只五彩灵禽栖在不死国的甘木上。不死国人以甘木为食的说法来自《大荒南经》。","traits":[],"id":408,"redraw":["依图鉴设定绘制"]},
+  {"name":"黑蛟","pinyin":"Hēijiāo","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条潜在深渊、翻身便能卷起大浪的墨鳞蛟。","traits":[],"id":409,"redraw":["依图鉴设定绘制"]},
+  {"name":"雕","pinyin":"Qí","cat":"异鸟","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只在历儿山林海上方盘旋的白嘴苍雕。","traits":[],"id":410,"redraw":["依图鉴设定绘制"]},
+  {"name":"蠪鱼","pinyin":"Lóngyú (大荒)","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"借禺虢居东海的故事，想象海神附近水域有一尾金鳞大鱼。","traits":[],"id":411,"redraw":["依图鉴设定绘制"]},
+  {"name":"湘南兕","pinyin":"Xiāngnán Sì","cat":"陆兽","scroll":"海内经","source":"海内南经·舜葬东","orig":"兕在舜葬东，湘水南。其状如牛，苍黑，一角。","desc":"湘水以南、舜葬之地以东有兕，外形似牛，苍黑色，只生一角。","traits":[],"id":412,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%85%A7%E5%8D%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》兕图","https://chinamythica.com/zh/si/"]},
+  {"name":"不廷胡余","pinyin":"Bùtíng Húyú","cat":"神兽","scroll":"大荒经","source":"大荒南经·南海之渚","orig":"南海渚中，有神，人面，珥两青蛇，践两赤蛇，曰不廷胡余。","desc":"不廷胡余位于南海渚中，有一张人脸，双耳各佩青蛇，脚下踏两条赤蛇。","traits":[["形貌","人面，珥两青蛇，践两赤蛇"]],"id":413,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E5%A4%A7%E8%8D%92%E5%8D%97%E7%B6%93","redraw":["依古籍原文重绘"]},
+  {"name":"荣草神鹿","pinyin":"Róngcǎo Lù","cat":"瑞兽灵兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一只以仙草为食、身上有淡金光的灵鹿。","traits":[],"id":414,"redraw":["依图鉴设定绘制"]},
+  {"name":"翼蛇","pinyin":"Yìshé","cat":"凶兽","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一条长着膜翼、能借气流滑翔的蛇。","traits":[],"id":415,"redraw":["依图鉴设定绘制"]},
+  {"name":"鴷","pinyin":"Liè","cat":"异鸟","scroll":"古籍补遗","source":"尔雅·释鸟","orig":"鴷，斲木。","desc":"《尔雅·释鸟》以“斲木”解释鴷，指能啄木的鸟。现代的啄木鸟可供理解这一古名。","traits":[],"id":416,"cite":"https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85#釋鳥_第十七","redraw":["据《尔雅》绘制","https://zh.wikisource.org/wiki/%E7%88%BE%E9%9B%85#釋鳥_第十七"]},
+  {"name":"苍玉鱼","pinyin":"Cāngyùyú","cat":"水族","scroll":"图鉴创作","source":"图鉴创作","orig":"","desc":"一尾在符禺山清溪的想象场景中游动的苍色鱼，鳞片光泽如玉。","traits":[],"id":417,"redraw":["依图鉴设定绘制"]},
+  {"name":"罗罗","pinyin":"Luóluó","cat":"陆兽","scroll":"海外经","source":"海外北经·北海内","orig":"有青兽焉，状如虎，名曰罗罗。","desc":"北海内的罗罗是一种青色、外形似虎的兽，见于《海外北经》。","traits":[],"id":418,"cite":"https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93/%E6%B5%B7%E5%A4%96%E5%8C%97%E7%B6%93","redraw":["古图参考 · 清《古今图书集成》","https://chinamythica.com/zh/luoluo/"]}
+];
+
+(function () {
+  const PAGE_SIZE = 32;
+  const state = {
+    query: '',
+    category: '全部',
+    scroll: '全部',
+    onlyFav: false,
+    page: 1,
+    favorites: new Set(),
+    activeModalBeastId: null,
+    isRandomMode: false
+  };
+
+  try {
+    const raw = localStorage.getItem('shanhaijing_favs_v1');
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) arr.forEach(id => state.favorites.add(id));
+    }
+  } catch (e) {}
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem('shanhaijing_favs_v1', JSON.stringify(Array.from(state.favorites)));
+    } catch (e) {}
+    document.getElementById('favCount').textContent = String(state.favorites.size);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderArtHTML(b, isModal) {
+    return `<img class="redrawn-art" src="images/redrawn/${b.id}.webp" alt="${escapeHtml(b.name)}" loading="${isModal ? 'eager' : 'lazy'}">`;
+  }
+
+  function renderExcerpt(beast) {
+    if (!beast.orig) return '';
+    const label = beast.quoteLabel || '古籍节选';
+    const heading = beast.quoteCite
+      ? `<a href="${escapeHtml(beast.quoteCite)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+      : escapeHtml(label);
+    return `
+      <div class="orig-box">
+        <div class="orig-label">${heading}</div>
+        <p class="orig-text">${escapeHtml(beast.orig)}</p>
+      </div>`;
+  }
+
+  function getFilteredBeasts() {
+    const q = state.query.trim().toLowerCase();
+    return BEASTS.filter(b => {
+      if (state.category !== '全部' && b.cat !== state.category) return false;
+      if (state.scroll !== '全部' && b.scroll !== state.scroll) return false;
+      if (state.onlyFav && !state.favorites.has(b.id)) return false;
+      if (q) {
+        const hay = (
+          b.name + ' ' + b.pinyin + ' ' + b.cat + ' ' + b.sub + ' ' +
+          b.scroll + ' ' + b.source + ' ' + (b.searchAlias || '') + ' ' + b.orig + ' ' + b.desc + ' ' +
+          b.traits.map(t => t[0] + t[1]).join(' ')
+        ).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function render() {
+    const filtered = getFilteredBeasts();
+    const total = filtered.length;
+    document.getElementById('countStatus').textContent = `当前显示 ${total} 条词条`;
+
+    const hasFilter = state.query || state.category !== '全部' || state.scroll !== '全部' || state.onlyFav;
+    document.getElementById('resetBtn').classList.toggle('visible', Boolean(hasFilter));
+
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const grid = document.getElementById('cardsGrid');
+    const emptyEl = document.getElementById('emptyState');
+    const pagBar = document.getElementById('paginationBar');
+
+    if (total === 0) {
+      grid.innerHTML = '';
+      emptyEl.style.display = 'block';
+      pagBar.innerHTML = '';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    const start = (state.page - 1) * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+
+    grid.innerHTML = slice.map(b => {
+      const isFav = state.favorites.has(b.id);
+      const traitsHtml = b.traits.map(t => `
+        <div class="trait-row">
+          <span class="trait-key">${escapeHtml(t[0])}</span>
+          <span class="trait-val">${escapeHtml(t[1])}</span>
+        </div>
+      `).join('');
+
+      return `
+        <article class="beast-card" data-id="${b.id}">
+          <div class="card-art-wrap">
+            ${renderArtHTML(b, false)}
+            <button class="fav-btn ${isFav ? 'saved' : ''}" data-fav-id="${b.id}" type="button" title="${isFav ? '取消收藏' : '收藏此兽'}">${isFav ? '★' : '☆'}</button>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-name">${escapeHtml(b.name)}</h3>
+              <span class="card-pinyin">${escapeHtml(b.pinyin)}</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag-pill tag-source">${escapeHtml(b.source)}</span>
+              <span class="tag-pill tag-cat">${escapeHtml(b.cat)}</span>
+            </div>
+            ${renderExcerpt(b)}
+            <p class="card-desc">${escapeHtml(b.desc)}</p>
+            <div class="traits-list">${traitsHtml}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    if (totalPages <= 1) {
+      pagBar.innerHTML = '';
+    } else {
+      let pHtml = `<button class="page-btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>上一页</button>`;
+      const maxBtns = 7;
+      let pStart = Math.max(1, state.page - 3);
+      let pEnd = Math.min(totalPages, pStart + maxBtns - 1);
+      if (pEnd - pStart < maxBtns - 1) pStart = Math.max(1, pEnd - maxBtns + 1);
+      if (pStart > 1) {
+        pHtml += `<button class="page-btn" data-page="1">1</button>`;
+        if (pStart > 2) pHtml += `<span class="page-info">…</span>`;
+      }
+      for (let p = pStart; p <= pEnd; p++) {
+        pHtml += `<button class="page-btn ${p === state.page ? 'active' : ''}" data-page="${p}">${p}</button>`;
+      }
+      if (pEnd < totalPages) {
+        if (pEnd < totalPages - 1) pHtml += `<span class="page-info">…</span>`;
+        pHtml += `<button class="page-btn" data-page="${totalPages}">${totalPages}</button>`;
+      }
+      pHtml += `<button class="page-btn" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>下一页</button>`;
+      pHtml += `<span class="page-info">第 ${state.page} / ${totalPages} 页</span>`;
+      pagBar.innerHTML = pHtml;
+    }
+  }
+
+  function openModal(beastId, isRandom) {
+    const b = BEASTS.find(x => x.id === beastId);
+    if (!b) return;
+    state.activeModalBeastId = b.id;
+    state.isRandomMode = Boolean(isRandom);
+
+    document.getElementById('modalBanner').classList.toggle('visible', state.isRandomMode);
+    document.getElementById('modalBannerScroll').textContent = b.source;
+    document.getElementById('modalArt').innerHTML = renderArtHTML(b, true);
+    document.getElementById('modalTitle').textContent = b.name;
+    document.getElementById('modalPinyin').textContent = b.pinyin;
+    const sourceTag = b.cite
+      ? `<a class="tag-pill tag-source" href="${escapeHtml(b.cite)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.source)}</a>`
+      : `<span class="tag-pill tag-source">${escapeHtml(b.source)}</span>`;
+    document.getElementById('modalTags').innerHTML = `
+      ${sourceTag}
+      <span class="tag-pill tag-cat">${escapeHtml(b.cat)}</span>
+    `;
+    document.getElementById('modalExcerpt').innerHTML = renderExcerpt(b);
+    document.getElementById('modalDesc').textContent = b.desc;
+    const artSource = document.getElementById('modalArtSource');
+    artSource.hidden = !b.redraw;
+    if (b.redraw) {
+      const [label, url] = b.redraw;
+      const text = escapeHtml(label);
+      artSource.innerHTML = url
+        ? `<a class="tag-pill tag-source" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+        : `<span class="tag-pill tag-source">${text}</span>`;
+    } else {
+      artSource.replaceChildren();
+    }
+    document.getElementById('modalTraits').innerHTML = b.traits.map(t => `
+      <div class="trait-row">
+        <span class="trait-key">${escapeHtml(t[0])}</span>
+        <span class="trait-val">${escapeHtml(t[1])}</span>
+      </div>
+    `).join('');
+
+    updateModalFavButton();
+
+    const related = BEASTS.filter(x => x.id !== b.id && (x.scroll === b.scroll || x.cat === b.cat));
+    const picked = [];
+    const step = Math.max(1, Math.floor(related.length / 4));
+    for (let i = 0; i < related.length && picked.length < 4; i += step) {
+      picked.push(related[i]);
+    }
+    document.getElementById('relatedChips').innerHTML = picked.map(r => `
+      <button class="related-chip" data-related-id="${r.id}" type="button">${escapeHtml(r.name)} · ${escapeHtml(r.source)}</button>
+    `).join('');
+
+    document.getElementById('detailModal').classList.add('open');
+  }
+
+  function updateModalFavButton() {
+    const btn = document.getElementById('modalFavBtn');
+    const saved = state.favorites.has(state.activeModalBeastId);
+    btn.textContent = saved ? '★ 已收藏' : '☆ 收藏此兽';
+    btn.style.borderColor = saved ? '#9b3322' : '';
+    btn.style.color = saved ? '#9b3322' : '';
+  }
+
+  function closeModal() {
+    document.getElementById('detailModal').classList.remove('open');
+    state.activeModalBeastId = null;
+  }
+
+  function pickRandomBeast() {
+    const pool = getFilteredBeasts();
+    const sourcePool = pool.length > 0 ? pool : BEASTS;
+    let pick = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+    if (sourcePool.length > 1 && pick.id === state.activeModalBeastId) {
+      pick = sourcePool[(sourcePool.indexOf(pick) + 1) % sourcePool.length];
+    }
+    openModal(pick.id, true);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function copyBeastText() {
+    const b = BEASTS.find(x => x.id === state.activeModalBeastId);
+    if (!b) return;
+    const title = b.pinyin ? `【${b.name}（${b.pinyin}）】` : `【${b.name}】`;
+    const lines = [title, `出处：${b.source}（${b.cat}）`];
+    if (b.cite) lines.push(b.cite);
+    if (b.orig) lines.push(`${b.quoteLabel || '古籍节选'}：${b.orig}`);
+    if (b.quoteCite) lines.push(b.quoteCite);
+    lines.push(b.desc);
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已复制异兽词条')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('已复制异兽词条'); } catch (e) { showToast('复制失败'); }
+    document.body.removeChild(ta);
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  searchInput.addEventListener('input', () => {
+    state.query = searchInput.value;
+    state.page = 1;
+    searchClear.classList.toggle('visible', state.query.length > 0);
+    render();
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    state.query = '';
+    state.page = 1;
+    searchClear.classList.remove('visible');
+    render();
+    searchInput.focus();
+  });
+
+  document.getElementById('catPills').addEventListener('click', e => {
+    const btn = e.target.closest('.cat-pill');
+    if (!btn) return;
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    state.category = btn.getAttribute('data-cat');
+    state.page = 1;
+    render();
+  });
+
+  document.getElementById('scrollSelect').addEventListener('change', e => {
+    state.scroll = e.target.value;
+    state.page = 1;
+    render();
+  });
+
+  document.getElementById('favFilterToggle').addEventListener('click', e => {
+    state.onlyFav = !state.onlyFav;
+    e.currentTarget.classList.toggle('active', state.onlyFav);
+    state.page = 1;
+    render();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state.query = '';
+    state.category = '全部';
+    state.scroll = '全部';
+    state.onlyFav = false;
+    state.page = 1;
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    document.getElementById('scrollSelect').value = '全部';
+    document.getElementById('favFilterToggle').classList.remove('active');
+    document.querySelectorAll('.cat-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-cat') === '全部');
+    });
+    render();
+  });
+
+  document.getElementById('randomBtn').addEventListener('click', pickRandomBeast);
+  document.getElementById('modalNextRandom').addEventListener('click', pickRandomBeast);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('detailModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.activeModalBeastId !== null) closeModal();
+  });
+
+  document.getElementById('modalFavBtn').addEventListener('click', () => {
+    if (state.activeModalBeastId === null) return;
+    if (state.favorites.has(state.activeModalBeastId)) {
+      state.favorites.delete(state.activeModalBeastId);
+      showToast('已移出收藏');
+    } else {
+      state.favorites.add(state.activeModalBeastId);
+      showToast('已收入山海收藏夹');
+    }
+    saveFavorites();
+    updateModalFavButton();
+    render();
+  });
+
+  document.getElementById('modalCopyBtn').addEventListener('click', copyBeastText);
+
+  document.getElementById('relatedChips').addEventListener('click', e => {
+    const chip = e.target.closest('[data-related-id]');
+    if (!chip) return;
+    openModal(Number(chip.getAttribute('data-related-id')), false);
+  });
+
+  document.getElementById('cardsGrid').addEventListener('click', e => {
+    const favBtn = e.target.closest('[data-fav-id]');
+    if (favBtn) {
+      e.stopPropagation();
+      const id = Number(favBtn.getAttribute('data-fav-id'));
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast('已取消收藏');
+      } else {
+        state.favorites.add(id);
+        showToast('已收入收藏夹');
+      }
+      saveFavorites();
+      render();
+      return;
+    }
+    const card = e.target.closest('.beast-card');
+    if (card) openModal(Number(card.getAttribute('data-id')), false);
+  });
+
+  document.getElementById('paginationBar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-page]');
+    if (!btn || btn.disabled) return;
+    state.page = Number(btn.getAttribute('data-page'));
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  saveFavorites();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图解中国古典系列 · Chinese Classics Illustrated</title>
+<style>
+  :root {
+    --bg-page: #f4efe4;
+    --bg-card: #fbf8f1;
+    --border-soft: #e2d8c3;
+    --ink-primary: #251d15;
+    --ink-body: #44392e;
+    --ink-muted: #7c6f5d;
+    --cinnabar: #9b3322;
+    --cinnabar-hover: #7f281a;
+    --jade: #2e5548;
+    --jade-hover: #224137;
+    --shadow-card: 0 3px 14px rgba(62, 46, 26, 0.07);
+    --shadow-card-hover: 0 12px 28px rgba(62, 46, 26, 0.14);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(rgba(160, 134, 96, 0.07) 1px, transparent 0),
+      linear-gradient(180deg, #f7f2e7 0%, #efe7d6 100%);
+    background-size: 24px 24px, 100% 100%;
+    color: var(--ink-primary);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 12px 0 42px;
+    border-bottom: 1.5px solid var(--border-soft);
+    margin-bottom: 42px;
+  }
+  .eyebrow {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: 0.1em;
+    margin: 0 0 10px;
+    color: var(--ink-primary);
+  }
+  .hero-en {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: #6e5225;
+    margin: 0 0 18px;
+  }
+  .hero-rule {
+    width: 72px;
+    height: 2px;
+    background: var(--cinnabar);
+    margin: 0 auto 18px;
+  }
+  .hero-desc {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-body);
+  }
+
+  .shelf-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--ink-primary);
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .shelf-title::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    background: var(--cinnabar);
+    border-radius: 2px;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 36px;
+  }
+  .featured:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  @media (max-width: 760px) {
+    .featured { grid-template-columns: 1fr; }
+  }
+  .featured-art {
+    background: #f2e8d3;
+    border-right: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  @media (max-width: 760px) {
+    .featured-art { border-right: 0; border-bottom: 1px solid var(--border-soft); }
+  }
+  .featured-art img {
+    width: 100%;
+    max-width: 288px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #dccfb5;
+    display: block;
+  }
+  .featured-body {
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-vol {
+    background: #f5e2dd;
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+  .badge-meta {
+    background: #dceae4;
+    color: var(--jade);
+  }
+  .featured-body h2 {
+    font-family: var(--serif);
+    font-size: 30px;
+    margin: 0 0 12px;
+    letter-spacing: 0.06em;
+  }
+  .featured-body p {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink-body);
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 12px 0;
+    border-top: 1px dashed var(--border-soft);
+    border-bottom: 1px dashed var(--border-soft);
+  }
+  .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink-primary);
+  }
+  .stat span {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.16s, transform 0.12s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--cinnabar);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--cinnabar-hover); }
+  .btn-secondary {
+    background: var(--jade);
+    color: #fff;
+  }
+  .btn-secondary:hover { background: var(--jade-hover); }
+
+  .upcoming-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .upcoming-card {
+    background: rgba(251, 248, 241, 0.72);
+    border: 1px dashed #d5c7ad;
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .upcoming-card .vol {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .upcoming-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: #4f4234;
+  }
+  .upcoming-card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">古 籍 精 绘 · 数 字 人 文</p>
+      <h1>图解中国古典系列</h1>
+      <p class="hero-en">Chinese Classics Illustrated</p>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">以统一明清刻本工笔淡彩风格重绘中华古典典籍，配套可检索、可筛选的交互式网页图鉴与全平台兼容的 EPUB 典藏电子书。</p>
+    </header>
+
+    <h2 class="shelf-title">已收录典籍</h2>
+    <article class="featured">
+      <div class="featured-art">
+        <img src="shanhaijing/images/redrawn/2.webp" alt="山海经异兽图鉴 · 凤皇">
+      </div>
+      <div class="featured-body">
+        <div class="badges">
+          <span class="badge badge-vol">第 01 部 · 已完结</span>
+          <span class="badge badge-meta">网页图鉴 + EPUB 3</span>
+        </div>
+        <h2>山海经异兽图鉴</h2>
+        <p>依据《山海经》十卷体系编排，全卷 418 种异兽均配有统一工笔精绘与考据释义，附古籍原文节选、形貌特征条目、分类与卷帙筛选、随机遇兽及收藏功能。</p>
+        <div class="stats-row">
+          <div class="stat"><strong>418</strong><span>精绘异兽</span></div>
+          <div class="stat"><strong>10</strong><span>典籍卷帙</span></div>
+          <div class="stat"><strong>7</strong><span>博物分类</span></div>
+          <div class="stat"><strong>EPUB</strong><span>42.6 MB</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="shanhaijing/index.html">进入交互图鉴</a>
+          <a class="btn btn-secondary" href="shanhaijing/山海经异兽图鉴.epub" download>下载 EPUB 典藏</a>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="shelf-title">后续规划</h2>
+    <section class="upcoming-grid">
+      <div class="upcoming-card">
+        <div class="vol">第 02 部 · 筹备中</div>
+        <h3>诗经草木鸟兽图鉴</h3>
+        <p>以风雅颂名物为脉络，工笔绘制《诗经》中的草木、鸟兽、虫鱼与器物。</p>
+      </div>
+      <div class="upcoming-card">
+        <div class="vol">第 03 部 · 筹备中</div>
+        <h3>天工开物图解</h3>
+        <p>以现代交互视角重绘古代农工技艺、纺织冶炼与舟车机械原理。</p>
+      </div>
+      <div class="upcoming-card">
+        <div class="vol">第 04 部 · 筹备中</div>
+        <h3>本草纲目百草图谱</h3>
+        <p>按草、木、果、兽等部类整理本草图文、药性与古籍引注。</p>
+      </div>
+    </section>
+
+    <footer>
+      Chinese Classics Illustrated · MIT License
+    </footer>
+  </div>
+</body>
+</html>
